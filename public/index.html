@@ -27,8 +27,10 @@
 <!-- O visual comum mora em sistema.css; preços, horários e links, em dados.js. -->
 <style>
 /* ---------- a hero ---------- */
-.palco{position:relative;height:100svh;min-height:560px;overflow:clip;isolation:isolate;--p:0;--mx:0;--my:0;
-  --L:min(calc(100vw - 2*var(--gut)),calc((100svh - 420px)*1.05),470px)}
+/* --tela: altura travada pelo sistema.js no celular. A barra de endereço que some e volta não pode mexer no tamanho de nada.
+   Por isso a versão de tela baixa pergunta o tamanho da hero (@container), e não o da janela (@media). */
+.palco{position:relative;height:var(--tela,100svh);min-height:560px;overflow:clip;isolation:isolate;container:palco/size;--p:0;--mx:0;--my:0;
+  --L:min(calc(100vw - 2*var(--gut)),calc((var(--tela,100svh) - 420px)*1.05),470px)}
 /* fundo vivo: salão de verdade, luz, fumaça e faíscas */
 .fundo{position:absolute;inset:0;z-index:0;overflow:hidden}
 .salao{position:absolute;inset:-7%;transform:translate3d(calc(var(--mx)*-16px),calc(var(--my)*-10px),0) scale(calc(1 + var(--p)*.28))}
@@ -73,22 +75,22 @@
 .fala .duo .bt{flex:1 1 150px;max-width:240px;padding-inline:9px 13px}
 
 /* posições no celular */
-.maq{--x:90%;--y:calc(50% + 30px + var(--L)*.373);--w:min(25vw,104px);--r:14deg;--f:30;--vx:60vw;--vy:-20vh}
-.tes{--x:15%;--y:calc(50% - 124px - var(--L)*.373);--w:min(29vw,140px);--r:-24deg;--f:-12;--vx:-50vw;--vy:-30vh}
-.pos{--x:88%;--y:calc(50% - 118px - var(--L)*.373);--w:min(15vw,72px);--r:9deg;--f:-8;--vx:40vw;--vy:-40vh}
-.bor{--x:9%;--y:calc(50% + 32px + var(--L)*.373);--w:min(19vw,80px);--r:-13deg;--f:24;--vx:-70vw;--vy:24vh}
+.maq{--x:90%;--y:calc(50% + 30px + var(--L)*.373);--w:min(25vw,104px);--r:14deg;--f:30;--vx:60vw;--vy:calc(var(--tela,100vh)*-0.2)}
+.tes{--x:15%;--y:calc(50% - 124px - var(--L)*.373);--w:min(29vw,140px);--r:-24deg;--f:-12;--vx:-50vw;--vy:calc(var(--tela,100vh)*-0.3)}
+.pos{--x:88%;--y:calc(50% - 118px - var(--L)*.373);--w:min(15vw,72px);--r:9deg;--f:-8;--vx:40vw;--vy:calc(var(--tela,100vh)*-0.4)}
+.bor{--x:9%;--y:calc(50% + 32px + var(--L)*.373);--w:min(19vw,80px);--r:-13deg;--f:24;--vx:-70vw;--vy:calc(var(--tela,100vh)*0.24)}
 .pin{display:none}.pen{display:none}
 @media(min-width:700px){
   .salao i{background-image:url(/img/salao-largo.webp);background-position:50% 60%}
-  .palco{--L:min(56vw,calc((100svh - 366px)*1.36),900px)}
+  .palco{--L:min(56vw,calc((var(--tela,100svh) - 366px)*1.36),900px)}
   .marca{top:calc(50% - 82px)}
-  .maq{--x:86%;--y:52%;--w:min(24vw,44svh);--r:12deg;--f:44}
-  .tes{--x:20%;--y:33%;--w:min(24vw,44svh);--r:-20deg;--f:-16}
-  .pos{--x:73%;--y:37%;--w:min(9.5vw,17svh);--r:8deg;--f:-10}
-  .bor{--x:14%;--y:68%;--w:min(13vw,24svh);--r:-12deg;--f:36}
-  .pin{display:block;--x:97%;--y:86%;--w:min(17vw,31svh);--r:16deg;--f:64;--vx:40vw;--vy:50vh}
-  .pen{display:block;--x:2%;--y:17%;--w:min(26vw,48svh);--r:-30deg;--f:60;--vx:-50vw;--vy:-30vh}
-  .fala h1{font-size:clamp(2.2rem,min(4.4vw,7.4svh),3.9rem)}
+  .maq{--x:86%;--y:52%;--w:min(24vw,calc(var(--tela,100svh)*0.44));--r:12deg;--f:44}
+  .tes{--x:20%;--y:33%;--w:min(24vw,calc(var(--tela,100svh)*0.44));--r:-20deg;--f:-16}
+  .pos{--x:73%;--y:37%;--w:min(9.5vw,calc(var(--tela,100svh)*0.17));--r:8deg;--f:-10}
+  .bor{--x:14%;--y:68%;--w:min(13vw,calc(var(--tela,100svh)*0.24));--r:-12deg;--f:36}
+  .pin{display:block;--x:97%;--y:86%;--w:min(17vw,calc(var(--tela,100svh)*0.31));--r:16deg;--f:64;--vx:40vw;--vy:calc(var(--tela,100vh)*0.5)}
+  .pen{display:block;--x:2%;--y:17%;--w:min(26vw,calc(var(--tela,100svh)*0.48));--r:-30deg;--f:60;--vx:-50vw;--vy:calc(var(--tela,100vh)*-0.3)}
+  .fala h1{font-size:clamp(2.2rem,min(4.4vw,calc(var(--tela,100svh)*0.074)),3.9rem)}
 }
 
 /* entrada: o símbolo acende, a palavra sobe e as ferramentas chegam */
@@ -106,9 +108,9 @@
 @keyframes passa{from{background-position:130% 0}to{background-position:-40% 0}}
 .js .fala>*{animation:sobe .9s var(--ease) both;animation-delay:calc(.9s + var(--n,0)*.1s)}
 
-@media(min-width:700px) and (max-height:560px){.palco{--L:min(36vw,calc((100svh - 226px)*1.5))}.marca{top:calc(50% - 72px)}.fala p.led{margin-bottom:6px;padding-block:4px 5px}.fala{bottom:14px}.fala h1{font-size:1.7rem}.fala p:not(.led){display:none}.fala .duo{margin-top:10px}.fala .duo .bt{min-height:46px}.palco{min-height:360px}}
+@media(min-width:700px) and (max-height:560px){.palco{--L:min(36vw,calc((var(--tela,100svh) - 226px)*1.5))}.marca{top:calc(50% - 72px)}.fala p.led{margin-bottom:6px;padding-block:4px 5px}.fala{bottom:14px}.fala h1{font-size:1.7rem}.fala p:not(.led){display:none}.fala .duo{margin-top:10px}.fala .duo .bt{min-height:46px}.palco{min-height:360px}}
 @media(max-width:699px){.fala .led{font-size:15px;padding:6px 11px 7px;gap:8px}}
-@media(max-width:699px) and (max-height:700px){.palco{--L:min(calc(100vw - 2*var(--gut)),41svh)}.marca{top:calc(50% - 112px)}.fala p.led{margin-bottom:8px}.fala .duo{margin-top:12px}.fala p{margin-top:6px}.maq{--y:calc(50% + 104px);--w:17vw}.bor{--y:calc(50% + 112px);--w:15vw}.tes{--y:calc(50% - 176px);--w:23vw}.pos{--y:calc(50% - 176px);--w:12vw}.fala p{font-size:15px}}
+@container palco (max-width:699px) and (max-height:700px){.palco>*{--L:min(calc(100vw - 2*var(--gut)),calc(var(--tela,100svh)*0.41))}.marca{top:calc(50% - 112px)}.fala p.led{margin-bottom:8px}.fala .duo{margin-top:12px}.fala p{margin-top:6px}.maq{--y:calc(50% + 104px);--w:17vw}.bor{--y:calc(50% + 112px);--w:15vw}.tes{--y:calc(50% - 176px);--w:23vw}.pos{--y:calc(50% - 176px);--w:12vw}.fala p{font-size:15px}}
 
 
 /* ---------- serviços: a ferramenta muda com a aba ---------- */
@@ -140,7 +142,7 @@ html:not(.js) .mao img:not(:first-child){display:none}
 .faixa span{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;gap:12px;padding:70px 16px 16px;background:linear-gradient(transparent,rgb(10 6 3/.92) 70%)}
 .faixa b{font:700 2.5rem/1 var(--display);color:var(--neon)}.faixa em{font:600 1.15rem/1.15 var(--display)}
 @media(min-width:900px){
-  .faixas{gap:9px;height:min(74svh,660px);margin:44px -7vw 0;padding:0;overflow:visible}
+  .faixas{gap:9px;height:min(calc(var(--tela,100svh)*0.74),660px);margin:44px -7vw 0;padding:0;overflow:visible}
   .faixa{flex:1 1 0;aspect-ratio:auto;transform:skewX(-9deg);border-width:0 0 0 7px;transition:flex-grow .75s var(--ease)}
   .faixa img{position:absolute;left:50%;top:-3%;height:112%;width:auto;min-width:calc(100% + 130px);max-width:none;aspect-ratio:4/5;transform:translateX(-50%) skewX(9deg);filter:saturate(.75) brightness(.72);transition:filter .5s}
   .faixa span{transform:skewX(9deg);transform-origin:0 100%;padding:90px 20px 24px 26px;inset:auto -60px 0 0;white-space:nowrap}
@@ -178,8 +180,8 @@ html:not(.js) :is(.perguntas,.postes,.veredito){display:none}.js .semjs{display:
 .passos{padding:36px var(--gut) var(--sec)}.passo+.passo{margin-top:34px}
 .passo p{max-width:42ch;margin-top:16px;color:var(--bone-2);font-size:clamp(17px,1.5vw,20px)}
 .tem{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tem li{padding:7px 13px 8px 10px;font:600 16px/1.2 var(--display);background:rgb(20 12 7/.85);border-left:var(--fio) solid var(--neon)}
-.anda .casa-sec{height:380svh}
-.anda .cena{position:sticky;top:0;height:100svh;overflow:hidden}
+.anda .casa-sec{height:calc(var(--tela,100svh)*3.8)}
+.anda .cena{position:sticky;top:0;height:var(--tela,100svh);overflow:hidden}
 .anda .janela{position:absolute;inset:0}
 .anda .janela img{position:absolute;inset:0;height:100%;margin:0;object-fit:cover;will-change:transform,opacity}
 .anda .janela::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(10 7 4/.35),transparent 24%,transparent 40%,rgb(10 7 4/.86) 72%,var(--void))}
@@ -189,7 +191,7 @@ html:not(.js) :is(.perguntas,.postes,.veredito){display:none}.js .semjs{display:
 .anda .passo.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
 @media(min-width:900px){
   .anda .cena{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:70px;max-width:1320px;margin:auto;padding:0 var(--gut)}
-  .anda .janela{position:relative;inset:auto;grid-column:2;grid-row:1;height:min(80svh,820px);margin-top:40px}
+  .anda .janela{position:relative;inset:auto;grid-column:2;grid-row:1;height:min(calc(var(--tela,100svh)*0.8),820px);margin-top:40px}
   .anda .janela::after{background:none}
   .anda .passos{position:static;grid-column:1;grid-row:1;padding:0;align-items:center}
   .cena::before{content:"";position:absolute;inset:0 -20vw;z-index:-1;background:radial-gradient(40% 50% at 66% 50%,rgb(255 122 26/.2),transparent 70%)}
@@ -223,7 +225,11 @@ html:not(.js) :is(.perguntas,.postes,.veredito){display:none}.js .semjs{display:
 .mapa{position:relative;min-height:420px;overflow:hidden;background:var(--panel)}
 .mapa>img{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:50% 30%;filter:brightness(.5) saturate(.9)}
 .mapa div{position:absolute;inset:auto 0 0;padding:90px 20px 22px;background:linear-gradient(transparent,rgb(10 7 4/.94) 55%)}.mapa .obs{margin-top:12px}
-.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .5s}.mapa.pronto iframe{opacity:1;pointer-events:auto}
+/* enquanto o Google responde: a foto fica e a fita da barbearia corre */
+.abrindo{font:600 18px/1.2 var(--display)}.abrindo i{display:block;position:relative;height:10px;margin-top:12px;overflow:hidden;background:var(--line)}
+.abrindo i::before{content:"";position:absolute;inset:0 0 0 -36px;background:repeating-linear-gradient(115deg,#ff7a1a 0 8px,#fff4e6 8px 16px,#15100d 16px 24px,#fff4e6 24px 32px);animation:corre .7s linear infinite}@keyframes corre{to{transform:translateX(35.31px)}}
+@media(prefers-reduced-motion:reduce){.abrindo i::before{animation:none}}
 @media(min-width:900px){.contato .miolo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px}.mapa{min-height:600px}}
 
 /* ---------- rodapé: a logo assina ---------- */
@@ -470,11 +476,19 @@ function calcula(){
 }
 conta.addEventListener('input',calcula);conta.addEventListener('submit',e=>e.preventDefault());matchMedia('(min-width:900px)').addEventListener('change',calcula);calcula();
 /* ---------- mapa só com o toque da pessoa ---------- */
-const abreMapa=foca=>{if(!$('#verMapa'))return;const f=document.createElement('iframe');f.title="Mapa da Manu's Barbearia";f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://maps.google.com/maps?q=Manu%27s%20Barbearia%2C%20Av.%20Perimetral%20Norte%2010770%2C%20Goi%C3%A2nia%20-%20GO%2074665-510&z=16&output=embed';$('#mapa').replaceChildren(f);if(foca)f.focus()};
+const abreMapa=foca=>{
+  if(!$('#verMapa'))return;const c=$('#mapa'),d=c.querySelector('div'),f=document.createElement('iframe');
+  d.innerHTML='<p class="abrindo" role="status">Abrindo o mapa<i></i></p>';
+  f.title="Mapa da Manu's Barbearia";f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://maps.google.com/maps?q=Manu%27s%20Barbearia%2C%20Av.%20Perimetral%20Norte%2010770%2C%20Goi%C3%A2nia%20-%20GO%2074665-510&z=16&output=embed';
+  /* a foto só sai quando o mapa chegou. Se o aviso de carregado não vier em 10 s, mostra o que houver */
+  const pronto=()=>{if(c.classList.contains('pronto'))return;c.classList.add('pronto');d.remove();if(foca)f.focus({preventScroll:true})};
+  f.onload=()=>setTimeout(pronto,350);setTimeout(pronto,10000);c.append(f);
+};
 $('#verMapa').onclick=()=>abreMapa(true);
-/* quem aceitou os cookies vê o mapa direto, quando chega perto dele */
-const olhoMapa=new IntersectionObserver(e=>{if(e[0].isIntersecting&&M.cookies==='sim'){olhoMapa.disconnect();abreMapa()}},{rootMargin:'300px'});
-const vigia=()=>{olhoMapa.unobserve($('#mapa'));olhoMapa.observe($('#mapa'))};vigia();document.addEventListener('manus:cookies',vigia);
+/* quem aceitou os cookies: o mapa carrega sozinho, bem antes de a pessoa chegar nele, e sem atrasar a abertura */
+const cedo=()=>{if(M.cookies==='sim')abreMapa()};
+document.addEventListener('manus:cookies',cedo);
+if(document.readyState==='complete')setTimeout(cedo,1200);else addEventListener('load',()=>setTimeout(cedo,1200));
 if(calmo)return;
 /* ---------- a casa: a rolagem atravessa a fachada ---------- */
 const casa=$('#casa'),fac=$('.j-fac'),sal=$('.j-sal'),cad=$('.j-cad'),passos=$$('.passo');
@@ -505,7 +519,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('poin
 /* faíscas: só enquanto a hero está na tela */
 const tela=$('#faisca'),g=tela.getContext('2d');let W,H,F=[],viva=false,antes=0;
 const nasce=(y=H+10)=>({x:Math.random()*W,y,r:.7+Math.random()*2.1,v:14+Math.random()*38,a:Math.random()*6.3,b:.35+Math.random()*.65});
-function tam(){const d=Math.min(2,devicePixelRatio);W=palco.clientWidth;H=palco.clientHeight;tela.width=W*d;tela.height=H*d;g.setTransform(d,0,0,d,0,0);F=Array.from({length:W<700?20:42},()=>nasce(Math.random()*H))}
+function tam(){const d=Math.min(2,devicePixelRatio);if(W===palco.clientWidth&&H===palco.clientHeight)return;W=palco.clientWidth;H=palco.clientHeight;tela.width=W*d;tela.height=H*d;g.setTransform(d,0,0,d,0,0);F=Array.from({length:W<700?20:42},()=>nasce(Math.random()*H))}
 function sobe(t){
   if(!viva)return;const dt=Math.min(.05,(t-antes)/1000);antes=t;g.clearRect(0,0,W,H);
   F.forEach((f,i)=>{f.y-=f.v*dt;f.a+=dt*1.4;f.x+=Math.sin(f.a)*14*dt;if(f.y<-10)F[i]=nasce();

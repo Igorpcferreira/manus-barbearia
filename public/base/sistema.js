@@ -1,6 +1,15 @@
 /* Manu's Barbearia · comportamento comum às páginas: menu, topo, letreiro, links da agenda e entradas */
 (()=>{
 const M=window.MANUS,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- celular: trava a altura da tela (--tela) no primeiro toque ----------
+   Ao subir a página a barra de endereço volta, e em vários navegadores o 100svh muda junto: a página inteira pulava.
+   Solta só quando a largura muda (celular virado) e trava de novo no toque seguinte. */
+if(matchMedia('(pointer:coarse)').matches){
+  const raiz=document.documentElement;let larg=innerWidth,preso=false;
+  const trava=()=>{if(preso)return;const r=document.createElement('div');r.style.cssText='position:absolute;top:0;visibility:hidden;height:100svh';document.body.append(r);const h=r.offsetHeight;r.remove();if(h>200){raiz.style.setProperty('--tela',h+'px');preso=true}};
+  addEventListener('touchstart',trava,{passive:true,capture:true});addEventListener('scroll',trava,{passive:true});
+  addEventListener('resize',()=>{if(innerWidth===larg)return;larg=innerWidth;preso=false;raiz.style.removeProperty('--tela');raiz.classList.toggle('baixa',innerHeight<=760)});
+}
 /* ---------- links, preços e tempos: tudo sai do dados.js ---------- */
 $$('[data-agenda]').forEach(a=>{a.href=M.agenda(a.dataset.agenda);a.target='_blank';a.rel='noopener'});
 $$('[data-wa]').forEach(a=>{a.href=M.wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});

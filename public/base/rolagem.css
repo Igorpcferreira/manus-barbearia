@@ -1,0 +1,12 @@
+/* A barra de rolagem da casa. Troque só estas cinco cores pela marca do site. */
+:root{--trilho-luz:linear-gradient(#fff,#8a8f8c);--trilho-brilho:rgb(255 255 255/.35);--trilho-fio:rgb(128 136 130/.38);--trilho-placa:rgb(12 14 13/.92);--trilho-letra:#f4f4f2}
+/* do lenis.css oficial: sem isto a roda trava em vídeo embutido e em caixa que rola por dentro */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+.com-trilho{scrollbar-width:none}.com-trilho::-webkit-scrollbar{display:none}
+.trilho{position:fixed;z-index:60;right:0;top:0;bottom:0;width:22px;cursor:pointer;touch-action:none}
+.trilho::before{content:"";position:absolute;right:8px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--trilho-fio)}
+.trilho i{position:absolute;right:6px;top:14px;width:6px;height:var(--alt,60px);border-radius:6px;background:var(--trilho-luz);box-shadow:0 0 0 1.5px rgb(7 9 8/.55),0 0 16px var(--trilho-brilho);transform:translateY(var(--y,0px));transition:width .2s,right .2s}
+.trilho:hover i,.trilho.puxa i{width:10px;right:4px}
+.trilho span{position:absolute;right:26px;top:14px;transform:translateY(calc(var(--y,0px) + var(--alt,60px)/2 - 50%));padding:7px 11px;border-radius:9px;background:var(--trilho-placa);color:var(--trilho-letra);font:600 13px/1 system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.trilho:hover span,.trilho.puxa span{opacity:1}
+@media (hover:none),(max-width:899px){.trilho{display:none}}

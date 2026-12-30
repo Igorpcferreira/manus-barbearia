@@ -2,19 +2,26 @@
 
 Site da **Manu's Barbearia** (Goiânia-GO), no ar em www.manusbarbearia.com.br.
 
-## O que está no ar: a V2
+## O que está no ar: a V3
 
-Desde 23/11/2026 a home é **`public/index.html`**, uma página única escrita à mão (HTML, CSS e
-JavaScript nativo, sem framework). Foi aprovada pelo Marcos, dono da barbearia, depois de ficar em
-teste em `/novo/`.
+Desde 29/12/2026. HTML, CSS e JavaScript nativo, escritos à mão, sem framework.
 
-- Fontes auto-hospedadas em `public/fonts/`, imagens em `.webp` em `public/img/`
-- Ícones: Boxicons 2.1.4 (licença MIT), embutidos na própria página
-- O mapa do Google só carrega depois que a pessoa aceita os cookies (aviso no rodapé da tela)
-- Abre direto do disco também, sem servidor e sem build
+| Onde | O que é |
+| --- | --- |
+| `public/index.html` | A home |
+| `public/catalogo/` | O catálogo de cortes: curtir, escolher, agendar (`noindex`) |
+| `public/sistema/` | A folha viva do design system: cada peça com o código (`noindex`) |
+| `public/base/dados.js` | **Preços, tempos, links do Booksy, planos, horários e notas** |
+| `public/base/sistema.css` e `sistema.js` | Cores, letras, peças e comportamento comum às páginas |
+| `public/img/`, `public/fonts/` | Imagens `.webp` (`-p` e `-m` são as versões menores, para celular) e fontes |
 
-**Para mudar texto, preço, horário ou foto, edite `public/index.html`.** Os preços aparecem em dois
-lugares: nos cartões de plano e no objeto do simulador, no script do fim da página.
+**Mudou preço, horário ou link:** edite `public/base/dados.js`. Só três coisas repetem o texto no `public/index.html`: o preço
+dos planos nas dúvidas e na lista para quem está sem JavaScript, os horários do contato e os dados para o Google (JSON-LD).
+
+- Ícones: Boxicons (licença MIT), em `public/base/icones.svg`. Rolagem: Lenis (licença MIT), em `public/base/vendor/`
+- O mapa do Google só carrega depois que a pessoa aceita os cookies ou toca em "Mostrar o mapa"
+
+A V2 está no histórico do Git: `git show 2b7469e:public/index.html`.
 
 `/novo` e `/novo/` redirecionam para a home (`vercel.json`), porque o link de teste chegou a ser
 mandado.

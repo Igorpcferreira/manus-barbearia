@@ -1,197 +1,104 @@
 <!doctype html>
-<!--
-  Manu's Barbearia · catálogo de cortes
-  O quadro numerado da parede da barbearia, no celular: o cliente curte os cortes, escolhe um e sai com o pedido.
-  Tudo roda no aparelho da pessoa: sem login, sem banco e sem enviar nada para servidor.
-  Corte novo: um <li class="tile"> na lista #quadroLista e duas fotos 4:5 em img/ (NN.webp e NN-p.webp).
-  Preços e tempos: objeto PRECO no script, copiados da agenda do Booksy em 29/12/2026.
-  noindex: primeira versão, ainda sem link na home.
--->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escolha o seu corte · Manu's Barbearia</title>
-<meta name="description" content="Veja os cortes da Manu's Barbearia, curta os que combinam com você e mande o pedido pronto no WhatsApp.">
+<title>Catálogo de cortes · Manu's Barbearia</title>
+<meta name="description" content="Veja os cortes feitos na Manu's Barbearia, em Goiânia, escolha o seu e agende direto no Booksy.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0704">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/catalogo/img/01.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/chakra-petch-latin-700-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-latin-400-normal.woff2">
+<link rel="stylesheet" href="/base/rolagem.css"><link rel="stylesheet" href="/base/sistema.css">
 <script>document.documentElement.classList.add('js')</script>
+<!-- Catálogo de cortes. Visual comum em /base/sistema.css; preços e links em /base/dados.js. -->
 <style>
-@font-face{font-family:"Chakra Petch";src:url(/fonts/chakra-petch-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Chakra Petch";src:url(/fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-/* mesma paleta da home */
-:root{
-  --void:#0a0704;--panel:#160e08;--panel-2:#1e120a;--line:#3a2618;--line-neon:rgba(255,122,26,.4);
-  --orange:#e8590c;--neon:#ff7a1a;--amber:#ffb36b;--gold:#c9a35a;--bone:#f5ece2;--bone-2:#d6c8ba;--ash:#a8957f;
-  --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;--sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);--gut:16px;
-}
-@media(min-width:768px){:root{--gut:32px}}
-*,*::before,*::after{box-sizing:border-box}
-*{margin:0;scrollbar-width:thin;scrollbar-color:#7a2f0d transparent}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--bone);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
-  background:radial-gradient(900px 560px at 50% -6%,rgba(232,89,12,.2),transparent 65%) no-repeat,var(--void)}
-img,svg,canvas{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-ul{list-style:none;padding:0}
-h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance}
-h1:focus,h2:focus{outline:none}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.i{width:22px;height:22px;flex:none;fill:currentColor}
-.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--gut)}
+body{min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;padding-top:72px}
+.vista{flex:1}.sub{margin-top:10px;color:var(--bone-2);max-width:56ch}
+.etapas{display:flex;gap:6px;margin:4px 0 18px}
+.etapas a{flex:1 1 0;padding:9px 0 0;font:600 15px/1.2 var(--display);text-decoration:none;color:var(--bone-2);border-top:5px solid var(--line);min-height:40px}
+.etapas .feita{border-color:var(--rust)}.etapas .aqui{color:var(--amber);border-color:var(--neon)}.etapas a:not([href]){opacity:.75}
 
-.top{display:flex;align-items:center;gap:12px;height:60px}
-.top .marca{margin-right:auto;display:flex;align-items:center;min-height:44px}
-.top img{width:92px;height:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:12px;font:700 15px/1.15 var(--display);letter-spacing:.03em;text-align:center;transition:transform .2s var(--ease),border-color .2s,background-color .2s}
-.btn:active{transform:scale(.97)}
-.btn-1{color:var(--void);background:linear-gradient(180deg,#ff9440,var(--neon) 48%,var(--orange))}
-.btn-2{border:1.5px solid var(--line-neon);background:rgba(22,14,8,.7)}
-.btn-2:hover{border-color:var(--neon)}
-.btn-p{min-height:44px;padding:0 14px;font-size:14px}
-.btn-p b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--neon);color:var(--void)}
-main{flex:1;display:flex;flex-direction:column}
-.vista{flex:1}
-
-/* ---------- 1. curtir ---------- */
-#curtir{display:flex;flex-direction:column;gap:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
-.abre h1{font-weight:700;font-size:clamp(1.65rem,7.2vw,2rem)}
-.abre p{margin-top:4px;color:var(--bone-2);font-size:15px}
-.abre .longo,.abre .teclas,.bandeja{display:none}
-.mesa{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
-.acoes{position:relative;z-index:1;margin-top:16px}
-.andar{display:flex;align-items:center;gap:12px;font:600 13px var(--display);color:var(--bone-2);font-variant-numeric:tabular-nums}
-.andar i{flex:1;height:4px;border-radius:9px;background:var(--panel-2);overflow:hidden}
-.andar i::before{content:"";display:block;height:100%;border-radius:inherit;background:var(--neon);transform-origin:left;transform:scaleX(var(--k,0));transition:transform .4s var(--ease)}
-.pilha{position:relative;flex:1;min-height:360px;max-height:600px;width:100%;max-width:440px;margin-inline:auto}
-.carta{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5);transform-origin:50% 100%;transform:translateY(calc(var(--n)*9px)) scale(calc(1 - var(--n)*.05));transition:transform .45s var(--ease);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.carta[data-n="0"]{touch-action:pan-y;cursor:grab}
-.carta.pega{transition:none;cursor:grabbing}
+/* 1. curtir */
+#curtir{display:flex;flex-direction:column;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#curtir .colunas{flex:1;display:flex;flex-direction:column;gap:12px}
+.abertura h1{font-size:clamp(1.6rem,7vw,2rem);line-height:1.02}.abertura :is(.longo,.teclas),.bandeja{display:none}.abertura .curto{margin-top:3px;font-size:16px;color:var(--bone-2)}
+.mesa{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.andar{display:flex;align-items:center;gap:12px;font:600 15px var(--display);color:var(--bone-2);font-variant-numeric:tabular-nums;width:100%;max-width:440px;margin-inline:auto}
+.andar i{flex:1;height:8px;background:var(--line);overflow:hidden;position:relative}.andar i::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ff7a1a 0 8px,#fff4e6 8px 16px,#15100d 16px 24px,#fff4e6 24px 32px);clip-path:inset(0 calc(100% - var(--k,0)*100%) 0 0);transition:clip-path .4s var(--ease)}
+.pilha{position:relative;flex:1;min-height:340px;max-height:600px;width:100%;max-width:440px;margin-inline:auto}
+.carta{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:solid var(--neon);border-width:8px 0 0 8px;transform-origin:50% 100%;transform:scale(calc(1 - min(var(--n),1)*.06));transition:transform .45s var(--ease),border-color .3s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.carta[data-n="0"]{touch-action:pan-y;cursor:grab}.carta.pega{transition:none;cursor:grabbing}
 .carta.sai{transition:transform .38s cubic-bezier(.4,0,.7,.4),opacity .38s;opacity:0;pointer-events:none}
-.carta .foto{flex:1;min-height:0;position:relative}
-.carta .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;pointer-events:none}
-/* a placa: o número do quadro da parede, com a faixa laranja da fachada */
-.placa{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:5px solid var(--neon);background:#0d0805}
-.placa .num{font:700 40px/1 var(--display);color:var(--neon);font-variant-numeric:tabular-nums}
-.placa h2,.placa h3{font-size:18px;font-weight:600}
-.placa p{margin-top:3px;font-size:14px;line-height:1.3;color:var(--bone-2)}
-.carimbo{position:absolute;top:22px;z-index:2;padding:8px 14px;border-radius:10px;border:4px solid;font:700 26px/1 var(--display);background:rgba(10,7,4,.72);opacity:0}
-.carimbo.sim{left:18px;color:var(--neon);transform:rotate(-12deg)}
-.carimbo.nao{right:18px;color:var(--bone);transform:rotate(12deg)}
-.acoes{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;width:100%;max-width:440px;margin-inline:auto}
-.acoes .btn{min-height:56px;padding:0 10px}
-#voltar:disabled{opacity:.35;cursor:default}
-@media(max-height:620px){.pilha{min-height:300px}.placa .num{font-size:32px}.placa p{display:none}}
+.carta .foto{flex:1;min-height:0;position:relative}.carta .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;pointer-events:none}
+.carimbo{position:absolute;top:22px;z-index:2;padding:6px 14px 9px;border:5px solid;font:700 27px/1 var(--display);background:rgb(10 7 4/.78);opacity:0}
+.carimbo.sim{left:18px;color:var(--neon);transform:rotate(-12deg)}.carimbo.nao{right:18px;color:var(--bone);transform:rotate(12deg)}
+.acoes{position:relative;z-index:1;display:grid;grid-template-columns:58px 1fr 1fr;gap:8px;width:100%;max-width:440px;margin:0 auto}.acoes .bt{padding-inline:8px 12px}
+@media(max-width:899px) and (max-height:760px){#curtir .etapas{display:none}.pilha{min-height:300px}.placa .num{font-size:32px}}
 @media(min-width:900px){
-  #curtir{display:grid;grid-template-columns:1fr 440px;gap:72px;align-items:center;padding-block:12px 40px}
-  .abre h1{font-size:clamp(3rem,5.2vw,4.4rem);line-height:.98}
-  .abre p{font-size:18px;max-width:38ch;margin-top:18px}
-  .abre .curto{display:none}.abre .longo{display:block}
-  .abre .teclas{display:block;font-size:15px;color:var(--ash);margin-top:10px}
-  .bandeja{display:block;margin-top:34px;min-height:150px}
-  .bandeja h2{font-size:17px;font-weight:600;margin-bottom:12px}
-  .bandeja ul{display:flex;flex-wrap:wrap;gap:8px}
-  .bandeja a{display:block;position:relative;width:76px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-  .bandeja img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-  .bandeja a:hover{border-color:var(--neon)}
-  .bandeja a b{position:absolute;left:0;bottom:0;padding:3px 7px;background:#0d0805;color:var(--neon);font:700 14px/1.1 var(--display)}
-  .pilha{height:min(600px,calc(100svh - 250px));flex:none}
+  main{padding-top:100px}.etapas{max-width:560px;margin-bottom:26px}
+  #curtir .colunas{display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center;padding-bottom:36px}
+  .abertura h1{font-size:clamp(3rem,5.6vw,5rem);line-height:.96}.abertura .curto{display:none}
+  .abertura .longo{display:block;margin-top:20px;max-width:40ch;font-size:19px;color:var(--bone-2)}.abertura .teclas{display:block;margin-top:10px;font-size:16px;color:var(--bone-2)}
+  .bandeja{display:block;margin-top:34px;min-height:150px}.bandeja h2{font:600 1.15rem var(--display);margin-bottom:12px}
+  .bandeja ul{display:flex;flex-wrap:wrap;gap:8px}.bandeja a{display:block;position:relative;width:78px;border:solid var(--neon);border-width:4px 0 0 4px}.bandeja li{animation:chega .4s var(--ease)}
+  .bandeja img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.bandeja a b{position:absolute;left:0;bottom:0;padding:3px 7px;background:var(--void);color:var(--neon);font:700 15px/1.1 var(--display)}
+  .pilha{height:min(580px,calc(100svh - 350px));flex:none}
 }
+@keyframes chega{from{opacity:0;transform:translateY(20px)}}
 
-/* ---------- 2. quadro ---------- */
-#quadro{padding-block:14px 48px}
-#quadro h2,#pedido h2.tit{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700}
-#quadro .sub{margin-top:8px;color:var(--bone-2);max-width:56ch}
-.abas{display:none;gap:8px;margin-top:18px}
-.js .abas{display:flex;flex-wrap:wrap}
-.abas button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);font:600 15px var(--display);color:var(--bone-2)}
-.abas [aria-pressed=true]{border-color:var(--neon);background:var(--neon);color:var(--void)}
-.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-@media(min-width:700px){.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(min-width:1000px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile{position:relative;border-radius:14px;overflow:hidden;background:#0d0805;border:1px solid var(--line);transition:border-color .2s}
-.tile:hover{border-color:var(--neon)}
-.tile a{display:flex;flex-direction:column;height:100%}
-.tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.tile .placa{flex:1;align-items:flex-start;gap:10px;padding:10px 12px 12px;border-top-width:4px}
-.tile .num{font-size:26px}
-.tile h3{font-size:15.5px;line-height:1.2;padding-top:3px}
-.tile p{display:none}
-.amei{display:none;position:absolute;top:8px;right:8px;width:44px;height:44px;place-items:center;border-radius:50%;background:rgba(10,7,4,.72);color:var(--bone)}
-.js .amei{display:grid}
-.amei[aria-pressed=true]{background:var(--neon);color:var(--void)}
-.vazio{margin-top:20px;padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
-.vazio p{color:var(--bone-2);margin-top:6px;max-width:48ch}
-.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* 2. a parede */
+#quadro,#pedido{padding-bottom:60px}
+#quadro .abas{display:none;margin-top:22px}.js #quadro .abas{display:flex}
+@media(max-width:699px){.js #quadro .abas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding:4px var(--gut);scrollbar-width:none}.js #quadro .abas::-webkit-scrollbar{display:none}.abas .aba{flex:none}}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:700px){.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}@media(min-width:1000px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;overflow:hidden;background:var(--void);border:solid var(--line);border-width:6px 0 0 6px;transition:border-color .25s}
+.tile:hover,.tile:focus-within{border-color:var(--neon)}
+.tile a{display:flex;flex-direction:column;height:100%;text-decoration:none}.tile a>span{display:block;overflow:hidden}
+.tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .7s var(--ease)}.tile:hover img{transform:scale(1.05)}
+.tile .placa{flex:1;align-items:flex-start;gap:10px;padding:10px 12px 13px;border-top:0}.tile .num{font-size:28px}.tile h3{padding-top:4px;font-size:16px}.tile p{display:none}
+.amei{display:none;position:absolute;top:0;right:0;width:50px;height:50px;place-items:center;border:0;background:rgb(10 7 4/.8);cursor:pointer}.js .amei{display:grid}.amei[aria-pressed=true]{background:var(--neon);color:var(--void)}
+.amei[aria-pressed=true] .ic{animation:pulsa .4s var(--ease)}@keyframes pulsa{40%{transform:scale(1.4)}}
+.vazio{margin-top:22px;padding:22px;background:var(--panel)}.vazio p{color:var(--bone-2);margin-top:8px;max-width:48ch}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
-/* ---------- 3. pedido ---------- */
-#pedido{padding-block:14px 48px}
-.ped{display:grid;gap:22px}
-#cartao{width:min(100%,300px);height:auto;margin-inline:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.soma{margin-top:20px;border:0;padding:0;min-width:0}
-.soma legend{font:600 17px var(--display);padding:0;margin-bottom:10px}
-.op{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:rgba(22,14,8,.7);cursor:pointer;transition:border-color .2s,background-color .2s}
-.op+.op{margin-top:8px}
-.op input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;margin:0;border-radius:7px;border:2px solid var(--ash);cursor:pointer}
-.op input:checked{border-color:var(--neon);background:var(--neon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230a0704' d='m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9.707-9.707-1.414-1.414z'/%3E%3C/svg%3E") center/24px}
-.op:has(input:checked){border-color:var(--neon);background:rgba(255,122,26,.12)}
-.op span{flex:1;font:600 16px/1.25 var(--display)}
-.op small{display:block;font:400 14px/1.35 var(--sans);color:var(--bone-2);margin-top:2px}
-.op b{font:700 16px var(--display);color:var(--amber);white-space:nowrap}
-.conta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.conta strong{font:700 clamp(2rem,9vw,2.6rem)/1 var(--display);color:var(--neon);font-variant-numeric:tabular-nums}
-.conta span{color:var(--bone-2)}
-.nota{margin-top:8px;font-size:14px;color:var(--ash)}
-.fim{display:grid;gap:10px;margin-top:20px}
-.fim .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fim .duo .btn{padding:0 10px;font-size:14px}
-@media(min-width:820px){.ped{grid-template-columns:380px 1fr;gap:64px;align-items:center}#cartao{width:380px}.ped-t{max-width:520px}}
-
-.rod{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--ash)}
-.rod .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between}
-.rod a{color:var(--bone-2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+/* 3. o pedido */
+.ped{display:grid;gap:26px}
+#cartao{width:min(100%,300px);height:auto;margin-inline:auto;box-shadow:0 24px 60px rgb(0 0 0/.6)}
+.soma{margin-top:22px;border:0;padding:0;min-width:0}.soma legend{font:600 1.1rem var(--display);padding:0;margin-bottom:10px}.op+.op{margin-top:8px}
+.conta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:22px}.conta strong{font:700 clamp(2.4rem,10vw,3.4rem)/1 var(--display);color:var(--neon);font-variant-numeric:tabular-nums}.conta span{color:var(--bone-2)}
+.obs{margin-top:8px}.fecho{display:grid;gap:10px;margin-top:20px}.fecho .duo{margin:0;flex-wrap:nowrap}.fecho .duo .bt{flex:1 1 0;padding-inline:6px 10px;font-size:16px}
+@media(min-width:820px){.ped{grid-template-columns:390px minmax(0,560px);gap:80px;align-items:center;justify-content:center}#cartao{width:390px}}
+.rod{border-top:1px solid var(--line);padding-block:16px;font-size:15px;color:var(--bone-2);background:rgb(10 7 4/.6)}.rod .miolo{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center}.rod a{display:inline-flex;align-items:center;min-height:40px}
 body[data-v=curtir] .rod{display:none}
-.js #quadro:not(.on),.js #pedido:not(.on),.js #curtir:not(.on){display:none}
-html:not(.js) #curtir,html:not(.js) #pedido{display:none}
-.on>.wrap,.entra{animation:entra .5s var(--ease)}
-@keyframes entra{from{opacity:0;transform:translateY(14px)}}
-.dica{animation:dica 1.5s var(--ease) .7s}
-@keyframes dica{25%{transform:translateX(34px) rotate(4deg)}65%{transform:translateX(-34px) rotate(-4deg)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.js main>.vista:not(.on){display:none!important}html:not(.js) :is(#curtir,#pedido,.etapas){display:none}
+.js .on>.miolo{animation:entra .5s var(--ease)}@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+.dica{animation:dica 1.5s var(--ease) .7s}@keyframes dica{25%{transform:translateX(34px) rotate(4deg)}65%{transform:translateX(-34px) rotate(-4deg)}}
+@media(max-width:899px){
+  .abertura,#quadro :is(.t1,.sub),.vazio,.ped-t h2,.soma legend,.ped-t .obs,.rod{text-align:center}.sub{margin-inline:auto}
+  .vazio p{margin-inline:auto}.rod .miolo{justify-content:center}.soma legend{width:100%}
+}
 </style>
 </head>
 <body data-v="curtir">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<!-- Boxicons 2.1.4 (MIT) -->
-<symbol id="heart" viewBox="0 0 24 24"><path d="M20.205 4.791a5.938 5.938 0 0 0-4.209-1.754A5.906 5.906 0 0 0 12 4.595a5.904 5.904 0 0 0-3.996-1.558 5.942 5.942 0 0 0-4.213 1.758c-2.353 2.363-2.352 6.059.002 8.412L12 21.414l8.207-8.207c2.354-2.353 2.355-6.049-.002-8.416z"/></symbol>
-<symbol id="undo" viewBox="0 0 24 24"><path d="M9 10h6c1.654 0 3 1.346 3 3s-1.346 3-3 3h-3v2h3c2.757 0 5-2.243 5-5s-2.243-5-5-5H9V5L4 9l5 4v-3z"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="m12 16 4-5h-3V4h-2v7H8z"/><path d="M20 18H4v-7H2v7c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2v-7h-2v7z"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></symbol>
-<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.403 5.633A8.919 8.919 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.198 4.488L3 21.116l4.759-1.249a8.981 8.981 0 0 0 4.29 1.093h.004c4.947 0 8.975-4.027 8.977-8.977a8.926 8.926 0 0 0-2.627-6.35m-6.35 13.812h-.003a7.446 7.446 0 0 1-3.798-1.041l-.272-.162-2.824.741.753-2.753-.177-.282a7.448 7.448 0 0 1-1.141-3.971c.002-4.114 3.349-7.461 7.465-7.461a7.413 7.413 0 0 1 5.275 2.188 7.42 7.42 0 0 1 2.183 5.279c-.002 4.114-3.349 7.462-7.461 7.462m4.093-5.589c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.112s-.58.729-.711.879-.262.168-.486.056-.947-.349-1.804-1.113c-.667-.595-1.117-1.329-1.248-1.554s-.014-.346.099-.458c.101-.1.224-.262.336-.393.112-.131.149-.224.224-.374s.038-.281-.019-.393c-.056-.113-.505-1.217-.692-1.666-.181-.435-.366-.377-.504-.383a9.65 9.65 0 0 0-.429-.008.826.826 0 0 0-.599.28c-.206.225-.785.767-.785 1.871s.804 2.171.916 2.321c.112.15 1.582 2.415 3.832 3.387.536.231.954.369 1.279.473.537.171 1.026.146 1.413.089.431-.064 1.327-.542 1.514-1.066.187-.524.187-.973.131-1.067-.056-.094-.207-.151-.43-.263"/></symbol>
-<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 11h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zm0 4h2v2h-2zm4-4h2v2h-2zm0 4h2v2h-2z"/><path d="M5 22h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2zM19 8l.001 12H5V8h14z"/></symbol>
-<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"/></symbol>
-</svg>
-
-<header class="wrap top">
-  <a class="marca" href="/" aria-label="Manu's Barbearia, ir para o site"><img src="/img/logo-palavra.webp" width="880" height="375" alt="Manu's Barbearia"></a>
-  <a class="btn btn-2 btn-p" id="irQuadro" href="#cortes"><span id="irTxt">Ver todos</span><b id="irN" hidden>0</b></a>
+<div class="ambiente" aria-hidden="true"><i></i></div>
+<header class="topo" id="topo">
+  <a class="casa" href="/" aria-label="Manu's Barbearia, início"><img src="/img/palavra-p.webp" width="1261" height="538" alt=""></a>
+  <nav aria-label="Principal"><a href="/#servicos">Serviços</a><a href="/catalogo/" aria-current=page>Cortes</a><a href="/#planos">Planos</a><a href="/#casa">A casa</a><a href="/#contato">Contato</a></nav>
+  <a class="bt curto" target="_blank" rel="noopener" href="https://booksy.com/pt-br/133338_manu-s-barbearia_barbearias_392563_goiania">Agendar</a>
+  <button class="abre" id="abre" type="button" aria-label="Abrir o menu" aria-haspopup="dialog"><i></i><i></i></button>
 </header>
-
 <main>
-<section class="vista wrap" id="curtir" aria-labelledby="t1">
-  <div class="abre">
+<section class="vista" id="curtir" aria-labelledby="t1"><div class="miolo" style="flex:1;display:flex;flex-direction:column">
+<nav class="etapas" aria-label="Etapas"><a class=aqui aria-current=step>1. Curtir</a><a>2. Escolher</a><a>3. Agendar</a></nav><div class="colunas">
+  <div class="abertura">
     <h1 id="t1" tabindex="-1">Qual vai ser o seu corte?</h1>
     <p class="curto">Arraste para a direita se curtiu.</p>
-    <p class="longo">É o quadro de cortes da barbearia, um de cada vez. Curta os que combinam com você e, no fim, escolha um.</p>
+    <p class="longo">São os cortes feitos na casa, um de cada vez. Curta os que combinam com você e, no fim, escolha um.</p>
     <p class="teclas">No teclado, use as setas: direita curte, esquerda passa.</p>
     <div class="bandeja" id="bandeja" hidden><h2>Você curtiu</h2><ul></ul></div>
   </div>
@@ -199,104 +106,96 @@ html:not(.js) #curtir,html:not(.js) #pedido{display:none}
     <div class="andar"><span id="andarTxt">1 de 16</span><i id="andarBar"></i></div>
     <div class="pilha" id="pilha"></div>
     <div class="acoes">
-      <button class="btn btn-2" id="voltar" type="button" aria-label="Voltar para o corte anterior"><svg class="i"><use href="#undo"/></svg></button>
-      <button class="btn btn-2" id="passa" type="button"><svg class="i"><use href="#i-x"/></svg>Próximo</button>
-      <button class="btn btn-1" id="curte" type="button"><svg class="i"><use href="#heart"/></svg>Curti</button>
+      <button class="bt" id="voltar" type="button" aria-label="Voltar para o corte anterior"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#undo"/></svg></button>
+      <button class="bt" id="passa" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#x"/></svg>Próximo</button>
+      <button class="bt vai" id="curte" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg>Curti</button>
     </div>
-    <p class="sr" id="fala" aria-live="polite"></p>
+    <a class="bt curto" id="irQuadro" href="#cortes" data-livre style="align-self:center"><span id="irTxt">Ver todos</span><b id="irN" hidden>0</b></a>
+<p class="sr" id="fala" aria-live="polite"></p>
   </div>
+</div></div>
 </section>
 
 <section class="vista" id="quadro" aria-labelledby="t2">
-  <div class="wrap">
-    <h2 id="t2" tabindex="-1">O quadro de cortes</h2>
+  <div class="miolo"><nav class="etapas" aria-label="Etapas"><a class=feita href="#">1. Curtir</a><a class=aqui aria-current=step>2. Escolher</a><a>3. Agendar</a></nav><h2 class="t1" id="t2" tabindex="-1">Os cortes da casa</h2>
     <p class="sub" id="t2sub">Toque no corte que você quer. Na barbearia, é só falar o número.</p>
-    <div class="abas"><button type="button" data-aba="curtidos" aria-pressed="false">Curtidos</button><button type="button" data-aba="todos" aria-pressed="true">Todos</button></div>
-    <div class="vazio" id="vazio" hidden>
+    <div class="abas" role="group" aria-label="Filtrar os cortes"><button class="aba" type="button" data-aba="curtidos" aria-pressed="false">Curtidos</button><button class="aba" type="button" data-aba="todos" aria-pressed="true">Todos</button><button class="aba" type="button" data-aba="degrade" aria-pressed="false">Degradê</button><button class="aba" type="button" data-aba="tesoura" aria-pressed="false">Na tesoura</button><button class="aba" type="button" data-aba="barba" aria-pressed="false">Com barba</button><button class="aba" type="button" data-aba="topete" aria-pressed="false">Topete</button></div>
+    <div class="vazio moldura" id="vazio" hidden>
       <h3>Nenhum te pegou?</h3>
       <p>Sem problema. Mande uma foto do corte que você quer no WhatsApp e a gente conversa.</p>
-      <div class="linha"><a class="btn btn-1" id="mandaFoto" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="i"><use href="#i-whatsapp"/></svg>Mandar minha foto</a></div>
+      <div class="linha"><a class="bt vai" id="mandaFoto" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#whatsapp"/></svg>Mandar minha foto</a></div>
     </div>
     <ul class="grade" id="quadroLista">
-      <li class="tile" data-id="01" data-tags="degrade barba"><a href="#01"><img src="/catalogo/img/01-p.webp" width="400" height="500" alt="Perfil de cliente com degradê alto, topo curto e barba cheia"><div class="placa"><span class="num">01</span><div><h3>Degradê com barba cheia</h3><p>Alto do lado, topo curto e barba no volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 01, Degradê com barba cheia"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="02" data-tags="degrade topete"><a href="#02"><img src="/catalogo/img/02-p.webp" width="400" height="500" alt="Cliente com topo texturizado e degradê na lateral"><div class="placa"><span class="num">02</span><div><h3>Topo texturizado</h3><p>Volume bagunçado em cima e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 02, Topo texturizado"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="03" data-tags="tesoura"><a href="#03"><img src="/catalogo/img/03-p.webp" width="400" height="500" alt="Cliente grisalho com corte médio na tesoura jogado para trás"><div class="placa"><span class="num">03</span><div><h3>Clássico na tesoura</h3><p>Comprimento médio, jogado para trás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 03, Clássico na tesoura"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="04" data-tags="degrade barba"><a href="#04"><img src="/catalogo/img/04-p.webp" width="400" height="500" alt="Perfil de cliente com degradê suave ligado à barba"><div class="placa"><span class="num">04</span><div><h3>Degradê suave com barba</h3><p>O lado some aos poucos até encontrar a barba.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 04, Degradê suave com barba"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="05" data-tags="degrade"><a href="#05"><img src="/catalogo/img/05-p.webp" width="400" height="500" loading="lazy" alt="Nuca de cliente com degradê e risco em V"><div class="placa"><span class="num">05</span><div><h3>Nuca em V</h3><p>Degradê com o risco em V atrás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 05, Nuca em V"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="06" data-tags="degrade topete"><a href="#06"><img src="/catalogo/img/06-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topete lateral e degradê marcado"><div class="placa"><span class="num">06</span><div><h3>Topete lateral</h3><p>Topete para o lado com degradê bem marcado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 06, Topete lateral"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="07" data-tags="degrade"><a href="#07"><img src="/catalogo/img/07-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte social e degradê baixo"><div class="placa"><span class="num">07</span><div><h3>Social com degradê baixo</h3><p>Discreto, só o contorno mais claro.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 07, Social com degradê baixo"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="08" data-tags="topete barba"><a href="#08"><img src="/catalogo/img/08-p.webp" width="400" height="500" loading="lazy" alt="Cliente de óculos com topete alto e barba longa"><div class="placa"><span class="num">08</span><div><h3>Topete com barba longa</h3><p>Lateral baixa, topo alto e barba comprida.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 08, Topete com barba longa"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="09" data-tags="degrade"><a href="#09"><img src="/catalogo/img/09-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte curto na máquina e degradê"><div class="placa"><span class="num">09</span><div><h3>Curtinho na máquina</h3><p>Topo baixo, reto na frente e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 09, Curtinho na máquina"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="10" data-tags="degrade barba"><a href="#10"><img src="/catalogo/img/10-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com degradê e barba desenhada"><div class="placa"><span class="num">10</span><div><h3>Degradê com barba desenhada</h3><p>Linha da barba marcada na navalha.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 10, Degradê com barba desenhada"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="11" data-tags="tesoura barba topete"><a href="#11"><img src="/catalogo/img/11-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo penteado para trás e barba cheia"><div class="placa"><span class="num">11</span><div><h3>Penteado para trás</h3><p>Tesoura, brilho e barba cheia.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 11, Penteado para trás"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="12" data-tags="barba"><a href="#12"><img src="/catalogo/img/12-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo curto e barba branca aparada"><div class="placa"><span class="num">12</span><div><h3>Curto com barba branca</h3><p>Cabelo baixinho e barba aparada.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 12, Curto com barba branca"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="13" data-tags="degrade topete barba"><a href="#13"><img src="/catalogo/img/13-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topo repicado, degradê alto e barba"><div class="placa"><span class="num">13</span><div><h3>Topo repicado</h3><p>Pontas soltas em cima e degradê alto.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 13, Topo repicado"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="14" data-tags="tesoura topete"><a href="#14"><img src="/catalogo/img/14-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte social e nuca mais comprida"><div class="placa"><span class="num">14</span><div><h3>Social com nuca comprida</h3><p>Para trás em cima, mais longo na nuca.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 14, Social com nuca comprida"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="15" data-tags="desenho" data-tipo="freestyle"><a href="#15"><img src="/catalogo/img/15-p.webp" width="400" height="500" loading="lazy" alt="Nuca com desenho freestyle feito na máquina"><div class="placa"><span class="num">15</span><div><h3>Freestyle</h3><p>Desenho feito à mão, no estilo que você pedir.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 15, Freestyle"><svg class="i"><use href="#heart"/></svg></button></li>
-      <li class="tile" data-id="16" data-tags="tesoura" data-tipo="feminino"><a href="#16"><img src="/catalogo/img/16-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte feminino curto em camadas"><div class="placa"><span class="num">16</span><div><h3>Feminino curto</h3><p>Em camadas, com volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 16, Feminino curto"><svg class="i"><use href="#heart"/></svg></button></li>
+      <li class="tile" data-id="01" data-tags="degrade barba"><a href="#01"><span><img src="/catalogo/img/01-p.webp" width="400" height="500" alt="Perfil de cliente com degradê alto, topo curto e barba cheia"></span><div class="placa"><span class="num">01</span><div><h3>Degradê com barba cheia</h3><p>Alto do lado, topo curto e barba no volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 01, Degradê com barba cheia"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="02" data-tags="degrade topete"><a href="#02"><span><img src="/catalogo/img/02-p.webp" width="400" height="500" alt="Cliente com topo texturizado e degradê na lateral"></span><div class="placa"><span class="num">02</span><div><h3>Topo texturizado</h3><p>Volume bagunçado em cima e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 02, Topo texturizado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="03" data-tags="tesoura"><a href="#03"><span><img src="/catalogo/img/03-p.webp" width="400" height="500" alt="Cliente grisalho com corte médio na tesoura jogado para trás"></span><div class="placa"><span class="num">03</span><div><h3>Clássico na tesoura</h3><p>Comprimento médio, jogado para trás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 03, Clássico na tesoura"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="04" data-tags="degrade barba"><a href="#04"><span><img src="/catalogo/img/04-p.webp" width="400" height="500" alt="Perfil de cliente com degradê suave ligado à barba"></span><div class="placa"><span class="num">04</span><div><h3>Degradê suave com barba</h3><p>O lado some aos poucos até encontrar a barba.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 04, Degradê suave com barba"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="05" data-tags="degrade"><a href="#05"><span><img src="/catalogo/img/05-p.webp" width="400" height="500" loading="lazy" alt="Nuca de cliente com degradê e risco em V"></span><div class="placa"><span class="num">05</span><div><h3>Nuca em V</h3><p>Degradê com o risco em V atrás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 05, Nuca em V"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="06" data-tags="degrade topete"><a href="#06"><span><img src="/catalogo/img/06-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topete lateral e degradê marcado"></span><div class="placa"><span class="num">06</span><div><h3>Topete lateral</h3><p>Topete para o lado com degradê bem marcado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 06, Topete lateral"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="07" data-tags="degrade"><a href="#07"><span><img src="/catalogo/img/07-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte social e degradê baixo"></span><div class="placa"><span class="num">07</span><div><h3>Social com degradê baixo</h3><p>Discreto, só o contorno mais claro.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 07, Social com degradê baixo"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="08" data-tags="topete barba"><a href="#08"><span><img src="/catalogo/img/08-p.webp" width="400" height="500" loading="lazy" alt="Cliente de óculos com topete alto e barba longa"></span><div class="placa"><span class="num">08</span><div><h3>Topete com barba longa</h3><p>Lateral baixa, topo alto e barba comprida.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 08, Topete com barba longa"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="09" data-tags="degrade"><a href="#09"><span><img src="/catalogo/img/09-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte curto na máquina e degradê"></span><div class="placa"><span class="num">09</span><div><h3>Curtinho na máquina</h3><p>Topo baixo, reto na frente e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 09, Curtinho na máquina"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="10" data-tags="degrade barba"><a href="#10"><span><img src="/catalogo/img/10-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com degradê e barba desenhada"></span><div class="placa"><span class="num">10</span><div><h3>Degradê com barba desenhada</h3><p>Linha da barba marcada na navalha.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 10, Degradê com barba desenhada"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="11" data-tags="tesoura barba topete"><a href="#11"><span><img src="/catalogo/img/11-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo penteado para trás e barba cheia"></span><div class="placa"><span class="num">11</span><div><h3>Penteado para trás</h3><p>Tesoura, brilho e barba cheia.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 11, Penteado para trás"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="12" data-tags="barba"><a href="#12"><span><img src="/catalogo/img/12-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo curto e barba branca aparada"></span><div class="placa"><span class="num">12</span><div><h3>Curto com barba branca</h3><p>Cabelo baixinho e barba aparada.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 12, Curto com barba branca"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="13" data-tags="degrade topete barba"><a href="#13"><span><img src="/catalogo/img/13-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topo repicado, degradê alto e barba"></span><div class="placa"><span class="num">13</span><div><h3>Topo repicado</h3><p>Pontas soltas em cima e degradê alto.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 13, Topo repicado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="14" data-tags="tesoura topete"><a href="#14"><span><img src="/catalogo/img/14-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte social e nuca mais comprida"></span><div class="placa"><span class="num">14</span><div><h3>Social com nuca comprida</h3><p>Para trás em cima, mais longo na nuca.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 14, Social com nuca comprida"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="15" data-tags="desenho" data-tipo="freestyle"><a href="#15"><span><img src="/catalogo/img/15-p.webp" width="400" height="500" loading="lazy" alt="Nuca com desenho freestyle feito na máquina"></span><div class="placa"><span class="num">15</span><div><h3>Freestyle</h3><p>Desenho feito à mão, no estilo que você pedir.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 15, Freestyle"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="16" data-tags="tesoura" data-tipo="feminino"><a href="#16"><span><img src="/catalogo/img/16-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte feminino curto em camadas"></span><div class="placa"><span class="num">16</span><div><h3>Feminino curto</h3><p>Em camadas, com volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 16, Feminino curto"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
     </ul>
-    <div class="linha"><button class="btn btn-2 js-recomeca" type="button"><svg class="i"><use href="#undo"/></svg>Passar os cortes de novo</button></div>
+    <div class="linha"><button class="bt js-recomeca" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#undo"/></svg>Passar os cortes de novo</button></div>
   </div>
 </section>
 
 <section class="vista" id="pedido" aria-labelledby="t3">
-  <div class="wrap ped">
+  <div class="miolo"><nav class="etapas" aria-label="Etapas"><a class=feita href="#">1. Curtir</a><a class=feita href="#cortes">2. Escolher</a><a class=aqui aria-current=step>3. Agendar</a></nav></div><div class="miolo ped">
     <canvas id="cartao" width="1080" height="1600" role="img"></canvas>
     <div class="ped-t">
-      <h2 class="tit" id="t3" tabindex="-1"></h2>
+      <h2 class="t1" style="font-size:clamp(2rem,4.6vw,3.2rem)" id="t3" tabindex="-1"></h2>
       <fieldset class="soma"><legend>Quer somar mais alguma coisa?</legend>
         <label class="op" id="opBarba"><input type="checkbox" id="barba"><span>Barba<small id="barbaNota"></small></span><b id="barbaP"></b></label>
         <label class="op"><input type="checkbox" id="sobr"><span>Sobrancelha<small>Na navalha</small></span><b id="sobrP"></b></label>
       </fieldset>
       <div aria-live="polite">
         <div class="conta"><strong id="total"></strong><span id="tempo"></span></div>
-        <p class="nota" id="nota"></p>
+        <p class="obs" id="nota"></p>
       </div>
-      <div class="fim">
-        <a class="btn btn-1" id="agenda" target="_blank" rel="noopener" href="https://booksy.com/pt-br/133338_manu-s-barbearia_barbearias_392563_goiania"><svg class="i"><use href="#i-calendar"/></svg>Ver horários no Booksy</a>
-        <p class="nota" id="agendaMsg"></p>
+      <div class="fecho">
+        <a class="bt vai" id="agenda" target="_blank" rel="noopener" href="https://booksy.com/pt-br/133338_manu-s-barbearia_barbearias_392563_goiania"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#calendar"/></svg>Ver horários no Booksy</a>
+        <p class="obs" id="agendaMsg"></p>
         <div class="duo">
-          <button class="btn btn-2" id="salva" type="button"><svg class="i"><use href="#down"/></svg><span>Salvar cartão</span></button>
-          <a class="btn btn-2" id="zap" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <button class="bt" id="salva" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#down"/></svg><span>Salvar cartão</span></button>
+          <a class="bt" id="zap" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#whatsapp"/></svg>WhatsApp</a>
         </div>
       </div>
-      <p class="nota" id="salvaMsg" role="status">O Booksy não leva a foto. Salve o cartão e mostre para o barbeiro.</p>
-      <div class="linha"><a class="btn btn-2 btn-p" href="#cortes"><svg class="i"><use href="#i-chevron-left"/></svg>Escolher outro corte</a></div>
+      <p class="obs" id="salvaMsg" role="status">O Booksy não leva a foto. Salve o cartão e mostre para o barbeiro.</p>
+      <div class="linha"><a class="bt curto" href="#cortes"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#chevron-left"/></svg>Escolher outro corte</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="rod"><div class="wrap"><span>Manu's Barbearia · Av. Perimetral Norte, 10770, Goiânia</span><a href="/">Ver o site</a></div></footer>
+<footer class="rod"><div class="miolo"><span>Manu's Barbearia · Av. Perimetral Norte, 10770, Goiânia</span><a href="/">Voltar para o site</a></div></footer>
 
+<script src="/base/dados.js"></script><script src="/base/vendor/lenis.min.js"></script><script src="/base/rolagem.js"></script><script src="/base/sistema.js"></script>
 <script>
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FONE='5562984001740',SITE='https://www.manusbarbearia.com.br/catalogo/';
-const wa=t=>'https://wa.me/'+FONE+'?text='+encodeURIComponent(t);
-
-/* ---------- preços e tempos da agenda do Booksy (29/12/2026) ----------
-   [reais, minutos]. Chave: c = corte, b = com barba, s = com sobrancelha na navalha.
-   soma:true quando o Booksy não tem o combo e a conta é a soma dos serviços separados. */
+const M=window.MANUS,wa=M.wa,real=M.real,dur=M.dur,SITE='https://www.manusbarbearia.com.br/catalogo/';
+/* preço, tempo e link de cada combinação, a partir do dados.js. c = corte, b = barba, s = sobrancelha.
+   Sem combo no Booksy, a conta soma os serviços separados e o cliente completa lá em "Adicionar outro serviço". */
+const [f,w,bb,ss]=['freestyle','feminino','barba','sobrancelha'].map(k=>M.S[k]),par=s=>[s[1],s[2]],mais=(...l)=>[l.reduce((t,s)=>t+s[1],0),l.reduce((t,s)=>t+s[2],0)];
 const PRECO={
-  corte:{c:[45,35],cb:[90,55],cs:[57,45],cbs:[102,60]},
-  freestyle:{c:[50,45],cb:[95,80],cs:[62,60],cbs:[107,95],soma:true},
-  feminino:{c:[75,80],cs:[87,95],soma:true,desde:true}
+corte:{c:par(M.S.corte),cb:par(M.S.combo),cs:par(M.S.corteS),cbs:par(M.S.comboS)},
+freestyle:{c:par(f),cb:mais(f,bb),cs:mais(f,ss),cbs:mais(f,bb,ss),soma:true},
+feminino:{c:par(w),cs:mais(w,ss),soma:true,desde:true}
 };
-/* ---------- link direto para cada serviço no Booksy ----------
-   O número é o variantId que o próprio Booksy publica na página da barbearia (dados estruturados, lidos em 29/12/2026).
-   Se um serviço for apagado e recriado lá, o número muda e precisa ser atualizado aqui.
-   falta = o que não existe em combo no Booksy: o cliente soma lá em "Adicionar outro serviço". */
-const PERFIL='https://booksy.com/pt-br/133338_manu-s-barbearia_barbearias_392563_goiania';
 const AGENDA={
-  corte:{c:[1749850,'Corte'],cb:[1749876,'Corte + Barba'],cs:[2835206,'Corte e Sobrancelha'],cbs:[3233898,'Corte, Barba e Sobrancelha']},
-  freestyle:{c:[2402263,'Corte com Freestyle']},
-  feminino:{c:[2754272,'Corte feminino']}
+corte:{c:['corte','Corte'],cb:['combo','Corte + Barba'],cs:['corteS','Corte e Sobrancelha'],cbs:['comboS','Corte, Barba e Sobrancelha']},
+freestyle:{c:['freestyle','Corte com Freestyle']},
+feminino:{c:['feminino','Corte feminino']}
 };
-const real=n=>'R$ '+n.toFixed(2).replace('.',',');
-const dur=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
-
 const C=$$('.tile').map(li=>({li,id:li.dataset.id,nome:$('h3',li).textContent,desc:$('p',li).textContent,tipo:li.dataset.tipo||'corte',tags:li.dataset.tags.split(' '),barba:li.dataset.tags.includes('barba'),alt:$('img',li).alt}));
 const por=id=>C.find(c=>c.id===id);
 
@@ -385,17 +284,17 @@ function gosto(l){
 }
 function pinta(){
   const l=curtidos(),n=l.length;
-  $('#irN').hidden=!n;$('#irN').textContent=n;$('#irTxt').textContent=n?'Curtidos':'Ver todos';
-  C.forEach(c=>{const b=$('.amei',c.li);b.setAttribute('aria-pressed',!!votos[c.id]);c.li.hidden=aba==='curtidos'&&!votos[c.id]});
+  $('#irN').hidden=!n;$('#irN').textContent=n;$('#irTxt').textContent=n?'Ver curtidos':'Ver todos';
+  C.forEach(c=>{const b=$('.amei',c.li);b.setAttribute('aria-pressed',!!votos[c.id]);c.li.hidden=aba==='curtidos'?!votos[c.id]:aba!=='todos'&&!c.tags.includes(aba)});
   $$('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===aba));
   $('[data-aba=curtidos]').textContent='Curtidos ('+n+')';$('[data-aba=todos]').textContent='Todos ('+C.length+')';
-  $('#t2').textContent=aba==='curtidos'&&n?(n===1?'Você curtiu um corte':'Você curtiu '+n+' cortes'):'O quadro de cortes';
+  $('#t2').textContent=aba==='curtidos'&&n?(n===1?'Você curtiu um corte':'Você curtiu '+n+' cortes'):'Os cortes da casa';
   $('#t2sub').textContent=aba==='curtidos'&&n?(n===1?'Toque nele para montar o pedido.':'Agora toque no que vai ser.'+gosto(l)):'Toque no corte que você quer. Na barbearia, é só falar o número.';
   $('#vazio').hidden=!(n===0&&(aba==='curtidos'||pos>=C.length));
   const b=$('#bandeja');b.hidden=!n;
   $('ul',b).innerHTML=l.map(c=>'<li><a href="#'+c.id+'" aria-label="Escolher o número '+c.id+', '+c.nome+'"><img src="/catalogo/img/'+c.id+'-p.webp" width="400" height="500" alt=""><b>'+c.id+'</b></a></li>').join('');
 }
-$$('[data-aba]').forEach(b=>b.onclick=()=>{aba=b.dataset.aba;pinta()});
+$$('[data-aba]').forEach(b=>b.onclick=()=>{aba=b.dataset.aba;pinta();b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})});
 C.forEach(c=>$('.amei',c.li).onclick=()=>{votos[c.id]=!votos[c.id];guarda();pinta()});
 $('#irQuadro').addEventListener('click',()=>{aba=curtidos().length?'curtidos':'todos';pinta()});
 $('.js-recomeca').onclick=()=>{votos={};pos=0;aba='todos';guarda();cartas.forEach(e=>e.remove());cartas=[];location.hash='';pinta()};
@@ -404,7 +303,7 @@ $('#mandaFoto').href=wa('Olá! Vim pelo catálogo do site e quero mandar a foto 
 /* ---------- pedido ---------- */
 const cv=$('#cartao'),cx=cv.getContext('2d'),barba=$('#barba'),sobr=$('#sobr');
 let atual=null,foto=null;
-const logo=new Image();logo.src='/img/logo-palavra.webp';
+const logo=new Image();logo.src='/img/palavra.webp';
 const pronto=im=>im.decode?im.decode().catch(()=>{}):Promise.resolve();
 function conta(c){
   const t=PRECO[c.tipo],b=barba.checked&&!!t.cb,s=sobr.checked,p=t['c'+(b?'b':'')+(s?'s':'')];
@@ -419,24 +318,24 @@ function linhas(t,max){
 }
 function desenha(){
   const c=atual,k=conta(c),W=1080,H=1600,F=1110;
-  cx.fillStyle='#0d0805';cx.fillRect(0,0,W,H);
+  cx.fillStyle='#0a0704';cx.fillRect(0,0,W,H);
   if(foto&&foto.naturalWidth){
     const e=Math.max(W/foto.naturalWidth,F/foto.naturalHeight),w=foto.naturalWidth*e,h=foto.naturalHeight*e;
     cx.save();cx.beginPath();cx.rect(0,0,W,F);cx.clip();cx.drawImage(foto,(W-w)/2,(F-h)*.16,w,h);cx.restore();
   }
-  cx.fillStyle='#ff7a1a';cx.fillRect(0,F,W,14);
+  cx.fillStyle='#ff7a1a';cx.fillRect(0,0,W,26);cx.fillRect(0,0,26,H);cx.fillRect(0,F,W,14);
   cx.textBaseline='alphabetic';cx.textAlign='left';
-  cx.font='700 210px "Chakra Petch"';cx.fillText(c.id,64,F+216);
-  const x=64+cx.measureText(c.id).width+48;
+  cx.font='700 210px "Chakra Petch"';cx.fillText(c.id,74,F+216);
+  const x=74+cx.measureText(c.id).width+48;
   cx.fillStyle='#f5ece2';cx.font='600 58px "Chakra Petch"';
   const ls=linhas(c.nome,W-x-56);const y0=F+(ls.length>1?122:160);
   ls.forEach((l,i)=>cx.fillText(l,x,y0+i*66));
   const ex=extras(k);
-  cx.fillStyle='#d6c8ba';cx.font='500 40px "Space Grotesk"';
+  cx.fillStyle='#d6c8ba';cx.font='400 40px "Space Grotesk"';
   cx.fillText(ex.length?'Mais '+junta(ex):'Só o corte',x,y0+ls.length*66);
-  cx.fillStyle='#3a2618';cx.fillRect(64,F+290,W-128,2);
-  cx.fillStyle='#ffb36b';cx.font='700 68px "Chakra Petch"';cx.fillText((k.desde?'desde ':'')+real(k.reais),64,F+388);
-  cx.fillStyle='#d6c8ba';cx.font='500 36px "Space Grotesk"';cx.fillText('cerca de '+dur(k.min),64,F+442);
+  cx.fillStyle='#3a2618';cx.fillRect(74,F+290,W-138,2);
+  cx.fillStyle='#ffb36b';cx.font='700 68px "Chakra Petch"';cx.fillText((k.desde?'desde ':'')+real(k.reais),74,F+388);
+  cx.fillStyle='#d6c8ba';cx.font='400 36px "Space Grotesk"';cx.fillText('cerca de '+dur(k.min),74,F+442);
   if(logo.naturalWidth){const w=270,h=w*logo.naturalHeight/logo.naturalWidth;cx.drawImage(logo,W-64-w,F+322,w,h)}
   cv.setAttribute('aria-label','Cartão do pedido: número '+c.id+', '+c.nome+(ex.length?', mais '+junta(ex):'')+', '+real(k.reais));
 }
@@ -451,7 +350,7 @@ function atualiza(){
   $('#nota').textContent=(k.desde?'O valor muda com o tamanho do cabelo. ':'')+(k.soma?'Conta feita somando os serviços separados. ':'')+'Preço da agenda do Booksy. Vale o que for confirmado ao marcar.';
   $('#zap').href=wa('Olá! Vim pelo catálogo do site. Quero o corte Nº '+c.id+', '+c.nome+(ex.length?', mais '+junta(ex):'')+'. No catálogo deu '+(k.desde?'a partir de ':'')+real(k.reais)+'. Qual horário vocês têm?\n\nFoto do corte: '+SITE+'#'+c.id);
   const g=AGENDA[c.tipo],combo=g['c'+(k.b?'b':'')+(k.s?'s':'')],[vid,serv]=combo||g.c;
-  $('#agenda').href=PERFIL+'?do=open-widget&variantId='+vid;
+  $('#agenda').href=M.agenda(vid);
   $('#agendaMsg').textContent='O Booksy abre direto em "'+serv+'".'+(combo?'':' Para somar '+junta(ex)+', toque lá em "Adicionar outro serviço".');
   desenha();
 }
@@ -461,7 +360,7 @@ async function abre(c){
   $('#salvaMsg').textContent='O Booksy não leva a foto. Salve o cartão e mostre para o barbeiro.';
   atualiza();
   const im=new Image();im.src='/catalogo/img/'+c.id+'.webp';
-  await Promise.all([pronto(im),pronto(logo),document.fonts?Promise.all(['700 40px "Chakra Petch"','600 40px "Chakra Petch"','500 40px "Space Grotesk"'].map(f=>document.fonts.load(f))).catch(()=>{}):0]);
+  await Promise.all([pronto(im),pronto(logo),document.fonts?Promise.all(['700 40px "Chakra Petch"','600 40px "Chakra Petch"','400 40px "Space Grotesk"'].map(f=>document.fonts.load(f))).catch(()=>{}):0]);
   if(atual===c){foto=im;desenha()}
 }
 barba.onchange=sobr.onchange=atualiza;
@@ -490,7 +389,7 @@ function rota(){
   if(c)abre(c);
   if(v==='curtir')arruma();
   pinta();
-  if(!primeira){scrollTo(0,0);$({curtir:'#t1',quadro:'#t2',pedido:'#t3'}[v]).focus({preventScroll:true})}
+  if(!primeira){if(window.rolagem)rolagem.ir(0,true);else scrollTo(0,0);$({curtir:'#t1',quadro:'#t2',pedido:'#t3'}[v]).focus({preventScroll:true})}
   primeira=false;
 }
 addEventListener('hashchange',rota);rota();

@@ -37,6 +37,7 @@ main{flex:1;display:flex;flex-direction:column;padding-top:72px}
 .carimbo{position:absolute;top:22px;z-index:2;padding:6px 14px 9px;border:5px solid;font:700 27px/1 var(--display);background:rgb(10 7 4/.78);opacity:0}
 .carimbo.sim{left:18px;color:var(--neon);transform:rotate(-12deg)}.carimbo.nao{right:18px;color:var(--bone);transform:rotate(12deg)}
 .acoes{position:relative;z-index:1;display:grid;grid-template-columns:58px 1fr 1fr;gap:8px;width:100%;max-width:440px;margin:0 auto}.acoes .bt{padding-inline:8px 12px}
+.atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @media(max-width:899px){.baixa #curtir .etapas{display:none}.baixa .pilha{min-height:300px}.baixa .placa .num{font-size:32px}}
 @media(min-width:900px){
   main{padding-top:100px}.etapas{max-width:560px;margin-bottom:26px}
@@ -75,13 +76,43 @@ main{flex:1;display:flex;flex-direction:column;padding-top:72px}
 @media(min-width:820px){.ped{grid-template-columns:390px minmax(0,560px);gap:80px;align-items:center;justify-content:center}#cartao{width:390px}}
 .rod{border-top:1px solid var(--line);padding-block:16px;font-size:15px;color:var(--bone-2);background:rgb(10 7 4/.6)}.rod .miolo{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center}.rod a{display:inline-flex;align-items:center;min-height:40px}
 body[data-v=curtir] .rod{display:none}
-.js main>.vista:not(.on){display:none!important}html:not(.js) :is(#curtir,#pedido,.etapas){display:none}
+.js main>.vista:not(.on){display:none!important}html:not(.js) :is(#curtir,#combina,#pedido,.etapas){display:none}
 .js .on>.miolo{animation:entra .5s var(--ease)}@keyframes entra{from{opacity:0;transform:translateY(16px)}}
 .dica{animation:dica 1.5s var(--ease) .7s}@keyframes dica{25%{transform:translateX(34px) rotate(4deg)}65%{transform:translateX(-34px) rotate(-4deg)}}
 @media(max-width:899px){
   .abertura,#quadro :is(.t1,.sub),.vazio,.ped-t h2,.soma legend,.ped-t .obs,.rod{text-align:center}.sub{margin-inline:auto}
   .vazio p{margin-inline:auto}.rod .miolo{justify-content:center}.soma legend{width:100%}
 }
+
+/* dica de visagismo: na carta uma linha, no pedido inteira */
+.placa .vai-bem{color:var(--amber);font-weight:500}
+@media(max-width:899px){.baixa .carta .placa p:not(.vai-bem){display:none}}
+.visag{margin-top:18px;padding:14px 16px 16px;background:var(--panel);border:solid var(--neon);border-width:var(--fio) 0 0 var(--fio)}
+.visag h3{font-size:1.1rem}.visag>p{margin-top:6px;color:var(--bone)}
+.visag dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.visag dl div{display:contents}.visag dt{color:var(--bone-2);font-size:15px}.visag dd{margin:0;font:600 16px/1.3 var(--display)}
+
+/* qual combina comigo */
+#combina{padding-bottom:40px}#combina .miolo{max-width:900px}
+.moldes{border:0;padding:0;margin:26px 0 0;min-width:0}.moldes legend{padding:0;margin-bottom:12px;font:600 1.25rem var(--display)}
+.moldes>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.molde{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 2px 11px 0;background:var(--panel);border:solid var(--line);border-width:var(--fio) 0 0 var(--fio);cursor:pointer;color:var(--bone-2);transition:background .2s,border-color .2s,color .2s}
+.molde:hover{border-color:var(--amber);color:var(--bone)}.molde:has(:checked){background:var(--neon);border-color:var(--rust);color:var(--void)}.molde:has(:focus-visible){outline:3px solid var(--bone);outline-offset:4px}
+.molde input{position:absolute;opacity:0;pointer-events:none}.molde span{font:600 clamp(13.5px,3.7vw,17px)/1.1 var(--display)}
+.molde svg{width:58%;max-width:92px;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.molde .cab{fill:currentColor;stroke:none}
+.diz{margin-top:10px;min-height:1.5em}.vai-ver{display:grid;gap:10px;justify-items:start;margin-top:18px}
+.tile :is(.porque,.selo){display:none}
+.combina .grade{grid-template-columns:minmax(0,1fr)}
+.combina .tile a{display:grid;grid-template-columns:clamp(96px,30vw,124px) minmax(0,1fr)}.combina .tile img{height:100%;min-height:136px;object-position:50% 25%}.combina .tile .placa>div{min-width:0}
+.combina .tile .placa{padding:12px 14px 14px;gap:12px;align-items:center;background:var(--panel)}.combina .tile h3{font-size:18px;padding-top:0}
+.combina .tile .porque{display:block;margin-top:6px;font-size:15px;line-height:1.35}.combina .porque b{color:var(--bone);font-size:15px}
+.combina .selo{display:block;width:max-content;max-width:100%;margin-bottom:7px;font:600 14px/1.2 var(--display);color:var(--amber)}
+.combina .amei{right:auto;left:0}
+.tambem{margin-top:26px;padding:18px 18px 20px;background:var(--panel)}.tambem ul{display:grid;gap:12px;margin:12px 0 16px}.tambem li{color:var(--bone-2);font-size:16px;line-height:1.4}.tambem li b{display:block;color:var(--bone);font:600 17px/1.2 var(--display)}
+@media(min-width:900px){
+  #combina .t1{font-size:3.4rem}.moldes{margin-top:18px}.moldes>div{gap:14px}.molde{padding:14px 6px 13px 2px}.molde svg{max-width:68px}.vai-ver{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:10px}.combina .grade{grid-template-columns:repeat(3,minmax(0,1fr))}.combina .tile a{grid-template-columns:132px minmax(0,1fr)}.combina .tile img{min-height:170px}
+  .tambem{padding:24px 28px 28px}.tambem ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+}
+@media(max-width:899px){#combina :is(.t1,.sub,.moldes legend,.diz),.tambem :is(h3,.obs),.visag :is(h3,p){text-align:center}.moldes legend{width:100%}#quadro .abas{justify-content:safe center}.vai-ver{justify-items:center}.tambem .bt{display:flex;width:max-content;max-width:100%;margin-inline:auto}}
 </style>
 </head>
 <body data-v="curtir">
@@ -110,40 +141,50 @@ body[data-v=curtir] .rod{display:none}
       <button class="bt" id="passa" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#x"/></svg>Próximo</button>
       <button class="bt vai" id="curte" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg>Curti</button>
     </div>
-    <a class="bt curto" id="irQuadro" href="#cortes" data-livre style="align-self:center"><span id="irTxt">Ver todos</span><b id="irN" hidden>0</b></a>
+    <div class="atalhos"><a class="bt curto" href="#qual-combina" data-livre>Qual combina comigo?</a><a class="bt curto" id="irQuadro" href="#cortes" data-livre><span id="irTxt">Ver todos</span><b id="irN" hidden>0</b></a></div>
 <p class="sr" id="fala" aria-live="polite"></p>
   </div>
 </div></div>
 </section>
 
+<section class="vista" id="combina" aria-labelledby="t4">
+  <form class="miolo" id="moldes"><h2 class="t1" id="t4" tabindex="-1">Qual combina comigo?</h2>
+    <p class="sub">Olhe no espelho, de frente, com o cabelo para trás. Marque o que mais parece com você.</p>
+    <fieldset class="moldes"><legend>Seu rosto</legend><div><label class="molde"><input type="radio" name="rosto" value="oval" data-diz="Testa um pouco mais larga que o queixo, sem canto marcado."><svg viewBox="0 0 64 80" aria-hidden="true"><clipPath id="cp-oval"><path d="M0 0H64V23Q50 18 40 25T0 27Z"/></clipPath><path class="cab" clip-path="url(#cp-oval)" d="M32 6C47 6 54 19 54 35C54 55 43 75 32 75S10 55 10 35C10 19 17 6 32 6Z"/><path d="M32 6C47 6 54 19 54 35C54 55 43 75 32 75S10 55 10 35C10 19 17 6 32 6Z"/><path d="M23 42h5M36 42h5M28 60q4 2.5 8 0"/></svg><span>Oval</span></label><label class="molde"><input type="radio" name="rosto" value="redondo" data-diz="Largura e altura parecidas, com o queixo curvo."><svg viewBox="0 0 64 80" aria-hidden="true"><clipPath id="cp-redondo"><path d="M0 0H64V28Q50 23 40 30T0 32Z"/></clipPath><path class="cab" clip-path="url(#cp-redondo)" d="M32 13C49 13 59 25 59 41S48 70 32 70S5 57 5 41S15 13 32 13Z"/><path d="M32 13C49 13 59 25 59 41S48 70 32 70S5 57 5 41S15 13 32 13Z"/><path d="M23 47h5M36 47h5M28 65q4 2.5 8 0"/></svg><span>Redondo</span></label><label class="molde"><input type="radio" name="rosto" value="quadrado" data-diz="Testa e mandíbula da mesma largura, com o queixo marcado."><svg viewBox="0 0 64 80" aria-hidden="true"><clipPath id="cp-quadrado"><path d="M0 0H64V22Q50 17 40 24T0 26Z"/></clipPath><path class="cab" clip-path="url(#cp-quadrado)" d="M32 8C46 8 54 13 54 24V50C54 58 46 72 38 72H26C18 72 10 58 10 50V24C10 13 18 8 32 8Z"/><path d="M32 8C46 8 54 13 54 24V50C54 58 46 72 38 72H26C18 72 10 58 10 50V24C10 13 18 8 32 8Z"/><path d="M23 41h5M36 41h5M28 59q4 2.5 8 0"/></svg><span>Quadrado</span></label><label class="molde"><input type="radio" name="rosto" value="alongado" data-diz="Bem mais alto do que largo."><svg viewBox="0 0 64 80" aria-hidden="true"><clipPath id="cp-alongado"><path d="M0 0H64V18Q50 13 40 20T0 22Z"/></clipPath><path class="cab" clip-path="url(#cp-alongado)" d="M32 1C43 1 49 10 49 24V53C49 68 41 79 32 79S15 68 15 53V24C15 10 21 1 32 1Z"/><path d="M32 1C43 1 49 10 49 24V53C49 68 41 79 32 79S15 68 15 53V24C15 10 21 1 32 1Z"/><path d="M23 37h5M36 37h5M28 55q4 2.5 8 0"/></svg><span>Alongado</span></label></div><p class="obs diz" id="diz-rosto" aria-live="polite">&nbsp;</p></fieldset>
+    <fieldset class="moldes"><legend>Seu cabelo</legend><div><label class="molde"><input type="radio" name="fio" value="liso" data-diz="Cai reto."><svg viewBox="0 0 64 80" aria-hidden="true"><path d="M16.0 8.0L17.1 23.5L18.0 39.0L18.2 54.5L17.8 70.0M32.0 8.0L33.1 23.5L34.0 39.0L34.2 54.5L33.8 70.0M48.0 8.0L49.1 23.5L50.0 39.0L50.2 54.5L49.8 70.0"/></svg><span>Liso</span></label><label class="molde"><input type="radio" name="fio" value="ondulado" data-diz="Faz um S aberto."><svg viewBox="0 0 64 80" aria-hidden="true"><path d="M16.0 8.0L17.3 9.3L18.5 10.6L19.5 11.9L20.3 13.2L20.8 14.5L21.0 15.8L20.8 17.0L20.3 18.3L19.5 19.6L18.5 20.9L17.3 22.2L16.0 23.5L14.7 24.8L13.5 26.1L12.5 27.4L11.7 28.7L11.2 30.0L11.0 31.2L11.2 32.5L11.7 33.8L12.5 35.1L13.5 36.4L14.7 37.7L16.0 39.0L17.3 40.3L18.5 41.6L19.5 42.9L20.3 44.2L20.8 45.5L21.0 46.8L20.8 48.0L20.3 49.3L19.5 50.6L18.5 51.9L17.3 53.2L16.0 54.5L14.7 55.8L13.5 57.1L12.5 58.4L11.7 59.7L11.2 61.0L11.0 62.2L11.2 63.5L11.7 64.8L12.5 66.1L13.5 67.4L14.7 68.7L16.0 70.0M32.0 8.0L33.3 9.3L34.5 10.6L35.5 11.9L36.3 13.2L36.8 14.5L37.0 15.8L36.8 17.0L36.3 18.3L35.5 19.6L34.5 20.9L33.3 22.2L32.0 23.5L30.7 24.8L29.5 26.1L28.5 27.4L27.7 28.7L27.2 30.0L27.0 31.2L27.2 32.5L27.7 33.8L28.5 35.1L29.5 36.4L30.7 37.7L32.0 39.0L33.3 40.3L34.5 41.6L35.5 42.9L36.3 44.2L36.8 45.5L37.0 46.8L36.8 48.0L36.3 49.3L35.5 50.6L34.5 51.9L33.3 53.2L32.0 54.5L30.7 55.8L29.5 57.1L28.5 58.4L27.7 59.7L27.2 61.0L27.0 62.2L27.2 63.5L27.7 64.8L28.5 66.1L29.5 67.4L30.7 68.7L32.0 70.0M48.0 8.0L49.3 9.3L50.5 10.6L51.5 11.9L52.3 13.2L52.8 14.5L53.0 15.8L52.8 17.0L52.3 18.3L51.5 19.6L50.5 20.9L49.3 22.2L48.0 23.5L46.7 24.8L45.5 26.1L44.5 27.4L43.7 28.7L43.2 30.0L43.0 31.2L43.2 32.5L43.7 33.8L44.5 35.1L45.5 36.4L46.7 37.7L48.0 39.0L49.3 40.3L50.5 41.6L51.5 42.9L52.3 44.2L52.8 45.5L53.0 46.8L52.8 48.0L52.3 49.3L51.5 50.6L50.5 51.9L49.3 53.2L48.0 54.5L46.7 55.8L45.5 57.1L44.5 58.4L43.7 59.7L43.2 61.0L43.0 62.2L43.2 63.5L43.7 64.8L44.5 66.1L45.5 67.4L46.7 68.7L48.0 70.0"/></svg><span>Ondulado</span></label><label class="molde"><input type="radio" name="fio" value="cacheado" data-diz="Faz cachos em mola, o tipo 3."><svg viewBox="0 0 64 80" aria-hidden="true"><path d="M18.6 13.0L18.1 16.5L16.7 19.5L14.7 21.7L12.4 22.8L10.2 22.9L8.5 22.0L7.5 20.4L7.5 18.6L8.5 17.0L10.2 16.1L12.4 16.2L14.7 17.3L16.7 19.5L18.1 22.5L18.6 26.0L18.1 29.5L16.7 32.5L14.7 34.7L12.4 35.8L10.2 35.9L8.5 35.0L7.5 33.4L7.5 31.6L8.5 30.0L10.2 29.1L12.4 29.2L14.7 30.3L16.7 32.5L18.1 35.5L18.6 39.0L18.1 42.5L16.7 45.5L14.7 47.7L12.4 48.8L10.2 48.9L8.5 48.0L7.5 46.4L7.5 44.6L8.5 43.0L10.2 42.1L12.4 42.2L14.7 43.3L16.7 45.5L18.1 48.5L18.6 52.0L18.1 55.5L16.7 58.5L14.7 60.7L12.4 61.8L10.2 61.9L8.5 61.0L7.5 59.4L7.5 57.6L8.5 56.0L10.2 55.1L12.4 55.2L14.7 56.3L16.7 58.5L18.1 61.5L18.6 65.0M37.6 13.0L37.1 16.5L35.7 19.5L33.7 21.7L31.4 22.8L29.2 22.9L27.5 22.0L26.5 20.4L26.5 18.6L27.5 17.0L29.2 16.1L31.4 16.2L33.7 17.3L35.7 19.5L37.1 22.5L37.6 26.0L37.1 29.5L35.7 32.5L33.7 34.7L31.4 35.8L29.2 35.9L27.5 35.0L26.5 33.4L26.5 31.6L27.5 30.0L29.2 29.1L31.4 29.2L33.7 30.3L35.7 32.5L37.1 35.5L37.6 39.0L37.1 42.5L35.7 45.5L33.7 47.7L31.4 48.8L29.2 48.9L27.5 48.0L26.5 46.4L26.5 44.6L27.5 43.0L29.2 42.1L31.4 42.2L33.7 43.3L35.7 45.5L37.1 48.5L37.6 52.0L37.1 55.5L35.7 58.5L33.7 60.7L31.4 61.8L29.2 61.9L27.5 61.0L26.5 59.4L26.5 57.6L27.5 56.0L29.2 55.1L31.4 55.2L33.7 56.3L35.7 58.5L37.1 61.5L37.6 65.0M56.6 13.0L56.1 16.5L54.7 19.5L52.7 21.7L50.4 22.8L48.2 22.9L46.5 22.0L45.5 20.4L45.5 18.6L46.5 17.0L48.2 16.1L50.4 16.2L52.7 17.3L54.7 19.5L56.1 22.5L56.6 26.0L56.1 29.5L54.7 32.5L52.7 34.7L50.4 35.8L48.2 35.9L46.5 35.0L45.5 33.4L45.5 31.6L46.5 30.0L48.2 29.1L50.4 29.2L52.7 30.3L54.7 32.5L56.1 35.5L56.6 39.0L56.1 42.5L54.7 45.5L52.7 47.7L50.4 48.8L48.2 48.9L46.5 48.0L45.5 46.4L45.5 44.6L46.5 43.0L48.2 42.1L50.4 42.2L52.7 43.3L54.7 45.5L56.1 48.5L56.6 52.0L56.1 55.5L54.7 58.5L52.7 60.7L50.4 61.8L48.2 61.9L46.5 61.0L45.5 59.4L45.5 57.6L46.5 56.0L48.2 55.1L50.4 55.2L52.7 56.3L54.7 58.5L56.1 61.5L56.6 65.0"/></svg><span>Cacheado</span></label><label class="molde"><input type="radio" name="fio" value="crespo" data-diz="Fio bem fechado, o tipo 4."><svg viewBox="0 0 64 80" aria-hidden="true"><path d="M11.4 8.0L20.6 12.1L11.4 16.3L20.6 20.4L11.4 24.5L20.6 28.7L11.4 32.8L20.6 36.9L11.4 41.1L20.6 45.2L11.4 49.3L20.6 53.5L11.4 57.6L20.6 61.7L11.4 65.9L20.6 70.0M27.4 8.0L36.6 12.1L27.4 16.3L36.6 20.4L27.4 24.5L36.6 28.7L27.4 32.8L36.6 36.9L27.4 41.1L36.6 45.2L27.4 49.3L36.6 53.5L27.4 57.6L36.6 61.7L27.4 65.9L36.6 70.0M43.4 8.0L52.6 12.1L43.4 16.3L52.6 20.4L43.4 24.5L52.6 28.7L43.4 32.8L52.6 36.9L43.4 41.1L52.6 45.2L43.4 49.3L52.6 53.5L43.4 57.6L52.6 61.7L43.4 65.9L52.6 70.0"/></svg><span>Crespo</span></label></div><p class="obs diz" id="diz-fio" aria-live="polite">&nbsp;</p></fieldset>
+    <div class="vai-ver"><button class="bt vai" id="verCombina" type="submit" disabled>Marque um dos dois</button><p class="obs">Não sabe um deles? Marque só o outro.</p><a class="bt curto" href="#" data-livre><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#chevron-left"/></svg>Voltar aos cortes</a></div>
+  </form>
+</section>
+
 <section class="vista" id="quadro" aria-labelledby="t2">
   <div class="miolo"><nav class="etapas" aria-label="Etapas"><a class=feita href="#">1. Curtir</a><a class=aqui aria-current=step>2. Escolher</a><a>3. Agendar</a></nav><h2 class="t1" id="t2" tabindex="-1">Os cortes da casa</h2>
     <p class="sub" id="t2sub">Toque no corte que você quer. Na barbearia, é só falar o número.</p>
-    <div class="abas" role="group" aria-label="Filtrar os cortes"><button class="aba" type="button" data-aba="curtidos" aria-pressed="false">Curtidos</button><button class="aba" type="button" data-aba="todos" aria-pressed="true">Todos</button><button class="aba" type="button" data-aba="degrade" aria-pressed="false">Degradê</button><button class="aba" type="button" data-aba="tesoura" aria-pressed="false">Na tesoura</button><button class="aba" type="button" data-aba="barba" aria-pressed="false">Com barba</button><button class="aba" type="button" data-aba="topete" aria-pressed="false">Topete</button></div>
+    <div class="abas" role="group" aria-label="Filtrar os cortes"><button class="aba" type="button" data-aba="curtidos" aria-pressed="false">Curtidos</button><button class="aba" type="button" data-aba="combina" aria-pressed="false">Combina comigo</button><button class="aba" type="button" data-aba="todos" aria-pressed="true">Todos</button><button class="aba" type="button" data-aba="degrade" aria-pressed="false">Degradê</button><button class="aba" type="button" data-aba="tesoura" aria-pressed="false">Na tesoura</button><button class="aba" type="button" data-aba="barba" aria-pressed="false">Com barba</button><button class="aba" type="button" data-aba="topete" aria-pressed="false">Topete</button></div>
     <div class="vazio moldura" id="vazio" hidden>
       <h3>Nenhum te pegou?</h3>
       <p>Sem problema. Mande uma foto do corte que você quer no WhatsApp e a gente conversa.</p>
       <div class="linha"><a class="bt vai" id="mandaFoto" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#whatsapp"/></svg>Mandar minha foto</a></div>
     </div>
     <ul class="grade" id="quadroLista">
-      <li class="tile" data-id="01" data-tags="degrade barba"><a href="#01"><span><img src="/catalogo/img/01-p.webp" width="400" height="500" alt="Perfil de cliente com degradê alto, topo curto e barba cheia"></span><div class="placa"><span class="num">01</span><div><h3>Degradê com barba cheia</h3><p>Alto do lado, topo curto e barba no volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 01, Degradê com barba cheia"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="02" data-tags="degrade topete"><a href="#02"><span><img src="/catalogo/img/02-p.webp" width="400" height="500" alt="Cliente com topo texturizado e degradê na lateral"></span><div class="placa"><span class="num">02</span><div><h3>Topo texturizado</h3><p>Volume bagunçado em cima e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 02, Topo texturizado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="03" data-tags="tesoura"><a href="#03"><span><img src="/catalogo/img/03-p.webp" width="400" height="500" alt="Cliente grisalho com corte médio na tesoura jogado para trás"></span><div class="placa"><span class="num">03</span><div><h3>Clássico na tesoura</h3><p>Comprimento médio, jogado para trás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 03, Clássico na tesoura"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="04" data-tags="degrade barba"><a href="#04"><span><img src="/catalogo/img/04-p.webp" width="400" height="500" alt="Perfil de cliente com degradê suave ligado à barba"></span><div class="placa"><span class="num">04</span><div><h3>Degradê suave com barba</h3><p>O lado some aos poucos até encontrar a barba.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 04, Degradê suave com barba"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="01" data-est="high" data-tags="degrade barba"><a href="#01"><span><img src="/catalogo/img/01-p.webp" width="400" height="500" alt="Perfil de cliente com degradê alto, topo curto e barba cheia"></span><div class="placa"><span class="num">01</span><div><h3>Degradê com barba cheia</h3><p>Alto do lado, topo curto e barba no volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 01, Degradê com barba cheia"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="02" data-est="mid" data-tags="degrade topete"><a href="#02"><span><img src="/catalogo/img/02-p.webp" width="400" height="500" alt="Cliente com topo texturizado e degradê na lateral"></span><div class="placa"><span class="num">02</span><div><h3>Topo texturizado</h3><p>Volume bagunçado em cima e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 02, Topo texturizado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="03" data-est="old" data-tags="tesoura"><a href="#03"><span><img src="/catalogo/img/03-p.webp" width="400" height="500" alt="Cliente grisalho com corte médio na tesoura jogado para trás"></span><div class="placa"><span class="num">03</span><div><h3>Clássico na tesoura</h3><p>Comprimento médio, jogado para trás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 03, Clássico na tesoura"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="04" data-est="mid" data-tags="degrade barba"><a href="#04"><span><img src="/catalogo/img/04-p.webp" width="400" height="500" alt="Perfil de cliente com degradê suave ligado à barba"></span><div class="placa"><span class="num">04</span><div><h3>Degradê suave com barba</h3><p>O lado some aos poucos até encontrar a barba.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 04, Degradê suave com barba"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
       <li class="tile" data-id="05" data-tags="degrade"><a href="#05"><span><img src="/catalogo/img/05-p.webp" width="400" height="500" loading="lazy" alt="Nuca de cliente com degradê e risco em V"></span><div class="placa"><span class="num">05</span><div><h3>Nuca em V</h3><p>Degradê com o risco em V atrás.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 05, Nuca em V"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="06" data-tags="degrade topete"><a href="#06"><span><img src="/catalogo/img/06-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topete lateral e degradê marcado"></span><div class="placa"><span class="num">06</span><div><h3>Topete lateral</h3><p>Topete para o lado com degradê bem marcado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 06, Topete lateral"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="07" data-tags="degrade"><a href="#07"><span><img src="/catalogo/img/07-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte social e degradê baixo"></span><div class="placa"><span class="num">07</span><div><h3>Social com degradê baixo</h3><p>Discreto, só o contorno mais claro.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 07, Social com degradê baixo"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="08" data-tags="topete barba"><a href="#08"><span><img src="/catalogo/img/08-p.webp" width="400" height="500" loading="lazy" alt="Cliente de óculos com topete alto e barba longa"></span><div class="placa"><span class="num">08</span><div><h3>Topete com barba longa</h3><p>Lateral baixa, topo alto e barba comprida.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 08, Topete com barba longa"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="09" data-tags="degrade"><a href="#09"><span><img src="/catalogo/img/09-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte curto na máquina e degradê"></span><div class="placa"><span class="num">09</span><div><h3>Curtinho na máquina</h3><p>Topo baixo, reto na frente e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 09, Curtinho na máquina"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="10" data-tags="degrade barba"><a href="#10"><span><img src="/catalogo/img/10-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com degradê e barba desenhada"></span><div class="placa"><span class="num">10</span><div><h3>Degradê com barba desenhada</h3><p>Linha da barba marcada na navalha.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 10, Degradê com barba desenhada"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="11" data-tags="tesoura barba topete"><a href="#11"><span><img src="/catalogo/img/11-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo penteado para trás e barba cheia"></span><div class="placa"><span class="num">11</span><div><h3>Penteado para trás</h3><p>Tesoura, brilho e barba cheia.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 11, Penteado para trás"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="12" data-tags="barba"><a href="#12"><span><img src="/catalogo/img/12-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo curto e barba branca aparada"></span><div class="placa"><span class="num">12</span><div><h3>Curto com barba branca</h3><p>Cabelo baixinho e barba aparada.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 12, Curto com barba branca"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="13" data-tags="degrade topete barba"><a href="#13"><span><img src="/catalogo/img/13-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topo repicado, degradê alto e barba"></span><div class="placa"><span class="num">13</span><div><h3>Topo repicado</h3><p>Pontas soltas em cima e degradê alto.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 13, Topo repicado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
-      <li class="tile" data-id="14" data-tags="tesoura topete"><a href="#14"><span><img src="/catalogo/img/14-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte social e nuca mais comprida"></span><div class="placa"><span class="num">14</span><div><h3>Social com nuca comprida</h3><p>Para trás em cima, mais longo na nuca.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 14, Social com nuca comprida"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="06" data-est="volume" data-tags="degrade topete"><a href="#06"><span><img src="/catalogo/img/06-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topete lateral e degradê marcado"></span><div class="placa"><span class="num">06</span><div><h3>Topete lateral</h3><p>Topete para o lado com degradê bem marcado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 06, Topete lateral"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="07" data-est="low" data-tags="degrade"><a href="#07"><span><img src="/catalogo/img/07-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte social e degradê baixo"></span><div class="placa"><span class="num">07</span><div><h3>Social com degradê baixo</h3><p>Discreto, só o contorno mais claro.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 07, Social com degradê baixo"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="08" data-est="volume" data-tags="topete barba"><a href="#08"><span><img src="/catalogo/img/08-p.webp" width="400" height="500" loading="lazy" alt="Cliente de óculos com topete alto e barba longa"></span><div class="placa"><span class="num">08</span><div><h3>Topete com barba longa</h3><p>Lateral baixa, topo alto e barba comprida.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 08, Topete com barba longa"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="09" data-est="buzz" data-tags="degrade"><a href="#09"><span><img src="/catalogo/img/09-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com corte curto na máquina e degradê"></span><div class="placa"><span class="num">09</span><div><h3>Curtinho na máquina</h3><p>Topo baixo, reto na frente e degradê do lado.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 09, Curtinho na máquina"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="10" data-est="mid" data-tags="degrade barba"><a href="#10"><span><img src="/catalogo/img/10-p.webp" width="400" height="500" loading="lazy" alt="Perfil de cliente com degradê e barba desenhada"></span><div class="placa"><span class="num">10</span><div><h3>Degradê com barba desenhada</h3><p>Linha da barba marcada na navalha.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 10, Degradê com barba desenhada"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="11" data-est="old" data-tags="tesoura barba topete"><a href="#11"><span><img src="/catalogo/img/11-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo penteado para trás e barba cheia"></span><div class="placa"><span class="num">11</span><div><h3>Penteado para trás</h3><p>Tesoura, brilho e barba cheia.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 11, Penteado para trás"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="12" data-est="buzz" data-tags="barba"><a href="#12"><span><img src="/catalogo/img/12-p.webp" width="400" height="500" loading="lazy" alt="Cliente com cabelo curto e barba branca aparada"></span><div class="placa"><span class="num">12</span><div><h3>Curto com barba branca</h3><p>Cabelo baixinho e barba aparada.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 12, Curto com barba branca"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="13" data-est="high" data-tags="degrade topete barba"><a href="#13"><span><img src="/catalogo/img/13-p.webp" width="400" height="500" loading="lazy" alt="Cliente com topo repicado, degradê alto e barba"></span><div class="placa"><span class="num">13</span><div><h3>Topo repicado</h3><p>Pontas soltas em cima e degradê alto.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 13, Topo repicado"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
+      <li class="tile" data-id="14" data-est="mullet" data-tags="tesoura topete"><a href="#14"><span><img src="/catalogo/img/14-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte social e nuca mais comprida"></span><div class="placa"><span class="num">14</span><div><h3>Social com nuca comprida</h3><p>Para trás em cima, mais longo na nuca.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 14, Social com nuca comprida"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
       <li class="tile" data-id="15" data-tags="desenho" data-tipo="freestyle"><a href="#15"><span><img src="/catalogo/img/15-p.webp" width="400" height="500" loading="lazy" alt="Nuca com desenho freestyle feito na máquina"></span><div class="placa"><span class="num">15</span><div><h3>Freestyle</h3><p>Desenho feito à mão, no estilo que você pedir.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 15, Freestyle"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
       <li class="tile" data-id="16" data-tags="tesoura" data-tipo="feminino"><a href="#16"><span><img src="/catalogo/img/16-p.webp" width="400" height="500" loading="lazy" alt="Cliente com corte feminino curto em camadas"></span><div class="placa"><span class="num">16</span><div><h3>Feminino curto</h3><p>Em camadas, com volume.</p></div></div></a><button class="amei" type="button" aria-pressed="false" aria-label="Curtir o número 16, Feminino curto"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#heart"/></svg></button></li>
     </ul>
-    <div class="linha"><button class="bt js-recomeca" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#undo"/></svg>Passar os cortes de novo</button></div>
+    <div class="tambem moldura" id="tambem" hidden><h3></h3><ul></ul><p class="obs"></p><div class="linha" style="margin-top:14px"><a class="bt" id="indica" target="_blank" rel="noopener" href="https://wa.me/5562984001740"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#whatsapp"/></svg>Perguntar na barbearia</a></div></div>
+    <div class="linha"><a class="bt" id="trocaMolde" href="#qual-combina" data-livre hidden>Trocar rosto ou cabelo</a><button class="bt js-recomeca" type="button"><svg class="ic" aria-hidden="true"><use href="/base/icones.svg#undo"/></svg>Passar os cortes de novo</button></div>
   </div>
 </section>
 
@@ -152,6 +193,7 @@ body[data-v=curtir] .rod{display:none}
     <canvas id="cartao" width="1080" height="1600" role="img"></canvas>
     <div class="ped-t">
       <h2 class="t1" style="font-size:clamp(2rem,4.6vw,3.2rem)" id="t3" tabindex="-1"></h2>
+      <div class="visag" id="visag" hidden><h3>Dica de visagismo</h3><p></p><dl></dl></div>
       <fieldset class="soma"><legend>Quer somar mais alguma coisa?</legend>
         <label class="op" id="opBarba"><input type="checkbox" id="barba"><span>Barba<small id="barbaNota"></small></span><b id="barbaP"></b></label>
         <label class="op"><input type="checkbox" id="sobr"><span>Sobrancelha<small>Na navalha</small></span><b id="sobrP"></b></label>
@@ -196,20 +238,21 @@ corte:{c:['corte','Corte'],cb:['combo','Corte + Barba'],cs:['corteS','Corte e So
 freestyle:{c:['freestyle','Corte com Freestyle']},
 feminino:{c:['feminino','Corte feminino']}
 };
-const C=$$('.tile').map(li=>({li,id:li.dataset.id,nome:$('h3',li).textContent,desc:$('p',li).textContent,tipo:li.dataset.tipo||'corte',tags:li.dataset.tags.split(' '),barba:li.dataset.tags.includes('barba'),alt:$('img',li).alt}));
+const C=$$('.tile').map(li=>({li,id:li.dataset.id,nome:$('h3',li).textContent,desc:$('p',li).textContent,tipo:li.dataset.tipo||'corte',tags:li.dataset.tags.split(' '),barba:li.dataset.tags.includes('barba'),alt:$('img',li).alt,est:M.VISAGISMO[li.dataset.est]}));
 const por=id=>C.find(c=>c.id===id);
 
 /* ---------- memória só desta visita ---------- */
 let votos={},pos=0;
 try{const o=JSON.parse(sessionStorage.getItem('manus_catalogo'));if(o){votos=o.votos||{};pos=Math.min(o.pos||0,C.length)}}catch(e){}
-const guarda=()=>{try{sessionStorage.setItem('manus_catalogo',JSON.stringify({votos,pos}))}catch(e){}};
+let eu={rosto:'',fio:''};try{eu=Object.assign(eu,JSON.parse(sessionStorage.getItem('manus_molde')))}catch(e){}
+const guarda=()=>{try{sessionStorage.setItem('manus_catalogo',JSON.stringify({votos,pos}));sessionStorage.setItem('manus_molde',JSON.stringify(eu))}catch(e){}};
 const curtidos=()=>C.filter(c=>votos[c.id]);
 
 /* ---------- pilha de cartas ---------- */
 const pilha=$('#pilha');let cartas=[],viu=pos>0;
 function faz(c){
   const el=document.createElement('article');el.className='carta';el.dataset.id=c.id;
-  el.innerHTML='<span class="carimbo sim" aria-hidden="true">CURTI</span><span class="carimbo nao" aria-hidden="true">PRÓXIMO</span><div class="foto"><img draggable="false" width="800" height="1000"></div><div class="placa"><span class="num"></span><div><h2></h2><p></p></div></div>';
+  el.innerHTML='<span class="carimbo sim" aria-hidden="true">CURTI</span><span class="carimbo nao" aria-hidden="true">PRÓXIMO</span><div class="foto"><img draggable="false" width="800" height="1000"></div><div class="placa"><span class="num"></span><div><h2></h2><p></p>'+(c.est?'<p class="vai-bem">'+c.est.curta+'</p>':'')+'</div></div>';
   const im=$('img',el);im.src='/catalogo/img/'+c.id+'.webp';im.alt=c.alt;
   $('.num',el).textContent=c.id;$('h2',el).textContent=c.nome;$('p',el).textContent=c.desc;
   return el;
@@ -274,6 +317,30 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'){e.preventDefault();vota(false)}
 });
 
+/* ---------- qual combina comigo ----------
+   Só as dicas do dados.js decidem. Rosto e cabelo batem: 3. Só o rosto: 2. Só o cabelo: 1. A dica fala de outro cabelo, ou manda evitar: 0.
+   Quem marcou o rosto vê só o que é para aquele rosto. O "pelo cabelo" entra apenas quando não sobra nenhum. */
+const bate=e=>{
+  if(!e||!(eu.rosto||eu.fio))return 0;
+  if(eu.fio&&e.fio&&!e.fio.includes(eu.fio))return 0;
+  if(eu.rosto&&e.evita?.includes(eu.rosto))return 0;
+  const r=!!eu.rosto&&!!e.rosto?.includes(eu.rosto),f=!!eu.fio&&!!e.fio;return r&&f?3:r?2:f?1:0;
+};
+const SELO=['','Seu cabelo','Seu rosto','Seu rosto e cabelo'];
+const combinam=()=>{const l=C.map(c=>[c,bate(c.est)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);return l.filter(x=>x[1]>1||l[0][1]===1).map(x=>x[0])};
+const euDigo=()=>[eu.rosto&&'rosto '+eu.rosto,eu.fio&&'cabelo '+eu.fio].filter(Boolean).join(' e ');
+C.forEach(c=>{if(!c.est)return;const cx=$('h3',c.li).parentNode,s=document.createElement('span'),p=document.createElement('p');s.className='selo';p.className='porque';p.innerHTML='<b>'+c.est.nome+'.</b> '+c.est.curta;cx.prepend(s);cx.append(p)});
+const moldes=$('#moldes');
+function marca(){
+  const n=combinam().length,b=$('#verCombina');
+  for(const g of['rosto','fio']){const i=eu[g]&&$('[name='+g+'][value='+eu[g]+']');if(i){i.checked=true;i.dataset.ja=1}$('#diz-'+g).textContent=i?i.dataset.diz:'\u00a0'}
+  b.disabled=!(eu.rosto||eu.fio);b.textContent=b.disabled?'Marque um dos dois':n===1?'Ver o corte que combina':n?'Ver '+n+' cortes que combinam':'Ver as dicas';
+}
+moldes.addEventListener('change',e=>{eu[e.target.name]=e.target.value;guarda();marca();pinta()});
+/* tocar de novo no que já está marcado desmarca */
+$$('.molde input').forEach(i=>i.addEventListener('click',()=>{if(i.dataset.ja){i.checked=false;eu[i.name]='';delete i.dataset.ja;guarda();marca();pinta()}else{$$('[name='+i.name+']').forEach(o=>delete o.dataset.ja);i.dataset.ja=1}}));
+moldes.addEventListener('submit',e=>{e.preventDefault();aba='combina';location.hash='cortes'});
+
 /* ---------- quadro ---------- */
 let aba='todos';
 const GOSTO={degrade:'degradê',barba:'barba cheia',tesoura:'corte na tesoura',topete:'volume em cima'};
@@ -283,18 +350,30 @@ function gosto(l){
   return m[1]/l.length>=.6?' Pelo visto, o seu negócio é '+GOSTO[m[0]]+'.':'';
 }
 function pinta(){
-  const l=curtidos(),n=l.length;
+  const l=curtidos(),n=l.length,co=aba==='combina',sim=co?combinam():[];
   $('#irN').hidden=!n;$('#irN').textContent=n;$('#irTxt').textContent=n?'Ver curtidos':'Ver todos';
-  C.forEach(c=>{const b=$('.amei',c.li);b.setAttribute('aria-pressed',!!votos[c.id]);c.li.hidden=aba==='curtidos'?!votos[c.id]:aba!=='todos'&&!c.tags.includes(aba)});
+  C.forEach(c=>{const b=$('.amei',c.li);b.setAttribute('aria-pressed',!!votos[c.id]);c.li.hidden=aba==='curtidos'?!votos[c.id]:co?!sim.includes(c):aba!=='todos'&&!c.tags.includes(aba);const s=$('.selo',c.li);if(s){const n=bate(c.est);s.textContent=SELO[n];$('.porque',c.li).lastChild.textContent=' '+(n===1?'Cabelo: '+c.est.fioTxt.toLowerCase():c.est.curta)}});
+  const ordem=co?[...sim,...C.filter(c=>!sim.includes(c))]:C,ul=$('#quadroLista');
+  if(ordem.some((c,i)=>ul.children[i]!==c.li))ul.append(...ordem.map(c=>c.li));
+  $('#quadro').classList.toggle('combina',co);$('#trocaMolde').hidden=!co;$('.js-recomeca').hidden=co;$('#tambem').hidden=!co;
+  if(co){
+    const q=Object.values(M.VISAGISMO).filter(e=>!e.foto&&bate(e)&&!(eu.rosto&&e.rosto&&!e.rosto.includes(eu.rosto)));
+    $('#tambem h3').textContent=q.length?'Também combinam com você':'Ficou na dúvida?';
+    $('#tambem ul').hidden=!q.length;$('#tambem ul').innerHTML=q.map(e=>'<li><b>'+e.nome+'</b>'+e.dica+'</li>').join('');
+    $('#tambem .obs').textContent=q.length?'Estes ainda não têm foto aqui. Pergunte na cadeira ou no WhatsApp.':'Conte como é o seu cabelo e o barbeiro ajuda a escolher.';
+    $('#indica').href=wa('Olá! Vim pelo catálogo do site. Tenho '+euDigo()+'. Qual corte você indica?');
+  }
   $$('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===aba));
   $('[data-aba=curtidos]').textContent='Curtidos ('+n+')';$('[data-aba=todos]').textContent='Todos ('+C.length+')';
   $('#t2').textContent=aba==='curtidos'&&n?(n===1?'Você curtiu um corte':'Você curtiu '+n+' cortes'):'Os cortes da casa';
+  if(co)$('#t2').textContent='Combinam com você';
   $('#t2sub').textContent=aba==='curtidos'&&n?(n===1?'Toque nele para montar o pedido.':'Agora toque no que vai ser.'+gosto(l)):'Toque no corte que você quer. Na barbearia, é só falar o número.';
+  if(co)$('#t2sub').textContent='Para '+euDigo()+'. São dicas de visagismo, o jeito de casar o corte com o formato do rosto.';
   $('#vazio').hidden=!(n===0&&(aba==='curtidos'||pos>=C.length));
   const b=$('#bandeja');b.hidden=!n;
   $('ul',b).innerHTML=l.map(c=>'<li><a href="#'+c.id+'" aria-label="Escolher o número '+c.id+', '+c.nome+'"><img src="/catalogo/img/'+c.id+'-p.webp" width="400" height="500" alt=""><b>'+c.id+'</b></a></li>').join('');
 }
-$$('[data-aba]').forEach(b=>b.onclick=()=>{aba=b.dataset.aba;pinta();b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})});
+$$('[data-aba]').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='combina'&&!(eu.rosto||eu.fio)){location.hash='qual-combina';return}aba=b.dataset.aba;pinta();b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})});
 C.forEach(c=>$('.amei',c.li).onclick=()=>{votos[c.id]=!votos[c.id];guarda();pinta()});
 $('#irQuadro').addEventListener('click',()=>{aba=curtidos().length?'curtidos':'todos';pinta()});
 $('.js-recomeca').onclick=()=>{votos={};pos=0;aba='todos';guarda();cartas.forEach(e=>e.remove());cartas=[];location.hash='';pinta()};
@@ -357,6 +436,8 @@ function atualiza(){
 async function abre(c){
   atual=c;barba.checked=sobr.checked=false;foto=null;
   $('#t3').textContent='Nº '+c.id+', '+c.nome;
+  const e=c.est;$('#visag').hidden=!e;
+  if(e){$('#visag p').textContent=e.dica;$('#visag dl').innerHTML=[['Estilo',e.nome],['Cabelo',e.fioTxt],['Para finalizar',e.fim]].filter(l=>l[1]).map(l=>'<div><dt>'+l[0]+'</dt><dd>'+l[1]+'</dd></div>').join('')}
   $('#salvaMsg').textContent='O Booksy não leva a foto. Salve o cartão e mostre para o barbeiro.';
   atualiza();
   const im=new Image();im.src='/catalogo/img/'+c.id+'.webp';
@@ -381,15 +462,16 @@ $('#salva').onclick=()=>cv.toBlob(async b=>{
 let primeira=true;
 function rota(){
   const h=location.hash.slice(1),c=por(h);
-  const v=c?'pedido':h==='cortes'||(pos>=C.length)?'quadro':'curtir';
+  const v=c?'pedido':h==='qual-combina'?'combina':h==='cortes'||(pos>=C.length)?'quadro':'curtir';
   if(primeira&&v==='quadro'&&curtidos().length)aba='curtidos';
   document.body.dataset.v=v;
   $$('.vista').forEach(s=>s.classList.toggle('on',s.id===v));
   $('#irQuadro').hidden=v==='quadro';
   if(c)abre(c);
   if(v==='curtir')arruma();
+  if(v==='combina')marca();
   pinta();
-  if(!primeira){if(window.rolagem)rolagem.ir(0,true);else scrollTo(0,0);$({curtir:'#t1',quadro:'#t2',pedido:'#t3'}[v]).focus({preventScroll:true})}
+  if(!primeira){if(window.rolagem)rolagem.ir(0,true);else scrollTo(0,0);$({curtir:'#t1',combina:'#t4',quadro:'#t2',pedido:'#t3'}[v]).focus({preventScroll:true})}
   primeira=false;
 }
 addEventListener('hashchange',rota);rota();
